@@ -190,6 +190,8 @@ body.opened #mus{display:inline-flex}
 #end{background:var(--cloth) url(../art/g_kalasha.jpg) bottom center/cover no-repeat;min-height:calc(var(--w)*1.70);display:flex;flex-direction:column;justify-content:space-between}
 #end .inner{padding-bottom:calc(var(--w)*.95)}
 
+#h3d{position:absolute;inset:0;opacity:0;transition:opacity .8s}#h3d.on{opacity:1}
+#p3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:46}
 #pc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 body.locked{overflow:hidden}
 </style></head>
@@ -262,6 +264,100 @@ body.locked{overflow:hidden}
 <button id="mus" type="button" aria-pressed="true">&#9835;<span class="vh">ಸಂಗೀತ ನಿಲ್ಲಿಸಿ</span></button>
 <audio id="au" src="../music.mp3" loop preload="auto"></audio>
 <canvas id="pc" aria-hidden="true"></canvas>
+<link data-art href="../art/">
+<script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const T3 = () => window.T3 || {cx:0, cy:0};
+const DPR = Math.min(devicePixelRatio || 1, 1.75);
+const TS = 1 / (window.__ts || 1);
+
+/* ---------- 1. Ganesha: depth-parallax living picture ---------- */
+(function hero(){
+  const host = document.getElementById('hbg'); if (!host) return;
+  const cv = document.createElement('canvas'); cv.id = 'h3d'; host.appendChild(cv);
+  let r; try { r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: false}); } catch(e){ cv.remove(); return; }
+  r.outputColorSpace = THREE.LinearSRGBColorSpace;
+  r.setPixelRatio(DPR);
+  const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const L = new THREE.TextureLoader();
+  const base = (document.querySelector('link[data-art]')||{}).href || '../art/';
+  const uni = {img:{value:null}, dep:{value:null}, off:{value:new THREE.Vector2()}, t:{value:0}};
+  const mat = new THREE.ShaderMaterial({uniforms: uni, transparent:true,
+    vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position,1.);}`,
+    fragmentShader:`uniform sampler2D img,dep;uniform vec2 off;uniform float t;varying vec2 v;
+      void main(){vec2 u=v; float d=0.;
+        for(int i=0;i<3;i++){d=texture2D(dep,u).r; u=v+off*(d-.35);}
+        vec2 uv=clamp(u,0.002,.998); vec3 c=texture2D(img,uv).rgb;
+        // candle-light flicker on the brass, stronger where it is near (bright)
+        float fl=.035*sin(t*7.3)+.02*sin(t*13.1+1.7);
+        c*=1.+fl*d;
+        gl_FragColor=vec4(c,1.);}`});
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), mat));
+  let ready = 0;
+  L.load(base+'g_ganesha.jpg', t=>{uni.img.value=t;ready++});
+  L.load(base+'g_ganesha_depth.jpg', t=>{uni.dep.value=t;ready++});
+  function size(){ const w=host.clientWidth, h=host.clientHeight; r.setSize(w,h,false); cv.style.width=w+'px'; cv.style.height=h+'px'; }
+  addEventListener('resize', size); size();
+  const t0 = performance.now();
+  (function loop(){ requestAnimationFrame(loop); if(ready<2) return;
+    const s=T3(); uni.off.value.set(-s.cy*0.0042, s.cx*0.0042); uni.t.value=(performance.now()-t0)/1000;
+    r.render(scene,cam); cv.classList.add('on'); })();
+})();
+
+/* ---------- 2. Real 3D falling marigold / rose / jasmine petals ---------- */
+(function petals(){
+  const cv = document.createElement('canvas'); cv.id='p3d'; document.body.appendChild(cv);
+  let r; try { r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch(e){ cv.remove(); return; }
+  r.setPixelRatio(DPR);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 100); cam.position.z = 10;
+  scene.add(new THREE.HemisphereLight(0xfff1d6, 0x5a0f14, 1.3));
+  const key = new THREE.PointLight(0xffc46b, 60, 40); key.position.set(2, 6, 8); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, .8); fill.position.set(-4,2,5); scene.add(fill);
+  // a cupped petal: plane bent along both axes
+  function petal(w,h,cup){ const g=new THREE.PlaneGeometry(w,h,6,8); const p=g.attributes.position;
+    for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i); const tip=1-Math.abs(y/(h/2));
+      p.setX(i, x*(0.35+0.65*Math.sqrt(Math.max(0,1-(y/(h/2)+.15)**2))));   // taper to a petal outline
+      p.setZ(i, cup*(x*x*5) + 0.12*Math.sin((y/h+.5)*3.1));}
+    const col=[]; for(let i=0;i<p.count;i++){const t=(p.getY(i)/h)+.5; const k=.62+.38*t; col.push(k,k,k);}
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+    g.computeVertexNormals(); return g; }
+  const kinds = [
+    {g:petal(.34,.5,.9),  c:0xF59A1E, n:70},   // marigold orange
+    {g:petal(.32,.46,.9), c:0xF7C21E, n:40},   // marigold yellow
+    {g:petal(.36,.42,.6), c:0xC8202F, n:26},   // rose
+    {g:petal(.16,.44,.4), c:0xFFF8EC, n:30},   // jasmine
+  ];
+  const all = [];
+  kinds.forEach(k=>{ const m=new THREE.InstancedMesh(k.g, new THREE.MeshStandardMaterial({color:k.c, vertexColors:true, roughness:.6, metalness:0, side:THREE.DoubleSide, emissive:k.c, emissiveIntensity:.12}), k.n);
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled=false; scene.add(m);
+    for(let i=0;i<k.n;i++) all.push({m, i, live:false}); });
+  const dummy = new THREE.Object3D(); let W=1,H=1, viewH=1, viewW=1;
+  function size(){ W=innerWidth; H=innerHeight; r.setSize(W,H,false); cv.style.width=W+'px'; cv.style.height=H+'px';
+    cam.aspect=W/H; cam.updateProjectionMatrix(); viewH=2*Math.tan(THREE.MathUtils.degToRad(25))*10; viewW=viewH*cam.aspect; }
+  addEventListener('resize', size); size();
+  function hideAll(){ all.forEach(p=>{ dummy.position.set(0,999,0); dummy.updateMatrix(); p.m.setMatrixAt(p.i,dummy.matrix); }); }
+  hideAll(); window.__p3=()=>({live:all.filter(p=>p.live).length, spawnUntil, now:performance.now(), W, H, viewW, viewH});
+  let spawnUntil=0, rate=0, acc=0;
+  window.startPetals = (n, secs) => { const now=performance.now(); spawnUntil = now + secs*1000*TS*0.6; rate = n/(secs*0.6); };
+  let last = performance.now();
+  (function loop(now){ requestAnimationFrame(loop);
+    const dt = Math.min(.05, (now-last)/1000); last = now;
+    if (now < spawnUntil) { acc += rate*dt; while(acc>=1){ acc--; const free=all.filter(q=>!q.live); if(!free.length) break; const p=free[Math.floor(Math.random()*free.length)];
+        Object.assign(p,{live:true, x:(Math.random()-.5)*viewW*1.1, y:viewH/2+.6+Math.random(), z:(Math.random()*4-3),
+          vy:-(.9+Math.random()*.8), sw:Math.random()*6.28, sws:.8+Math.random()*1.2, swa:.25+Math.random()*.35,
+          rx:Math.random()*6.28, ry:Math.random()*6.28, rz:Math.random()*6.28, vr:[(Math.random()-.5)*3,(Math.random()-.5)*3,(Math.random()-.5)*2], s:.42+Math.random()*.3}); } }
+    let any=false; const touched=new Set();
+    all.forEach(p=>{ if(!p.live) return; any=true; touched.add(p.m);
+      p.sw += p.sws*dt; p.y += p.vy*dt; p.x += Math.sin(p.sw)*p.swa*dt*2;
+      p.rx += p.vr[0]*dt; p.ry += p.vr[1]*dt; p.rz += p.vr[2]*dt;
+      if (p.y < -viewH/2-1) { p.live=false; dummy.position.set(0,999,0); dummy.scale.set(1,1,1); }
+      else { dummy.position.set(p.x,p.y,p.z); dummy.rotation.set(p.rx,p.ry,p.rz); dummy.scale.setScalar(p.s); }
+      dummy.updateMatrix(); p.m.setMatrixAt(p.i, dummy.matrix); });
+    touched.forEach(m=>m.instanceMatrix.needsUpdate=true);
+    if (any || now < spawnUntil) r.render(scene, cam); else r.clear();
+  })(last);
+})();
+</script>
 <script>
 // falling flowers: pre-rendered sprites (marigold petals, rose petals, jasmine, small marigolds)
 const cv=document.getElementById('pc'),cx=cv.getContext('2d');let ps=[],raf=0,queue=0,running=false;
@@ -330,7 +426,7 @@ function openGate(){if(gate.classList.contains('open'))return;gate.classList.add
   setTimeout(()=>startPetals(60,8),1500*T);
   setTimeout(()=>gate.classList.add('gone'),2300*T);}
 window.__open=openGate;
-const tl=document.getElementById('tilt'),hb=document.getElementById('hbg');let T3={tx:0,ty:0,cx:0,cy:0,last:0};
+const tl=document.getElementById('tilt'),hb=document.getElementById('hbg');const T3=window.T3={tx:0,ty:0,cx:0,cy:0,last:0};
 addEventListener('pointermove',e=>{T3.tx=(e.clientY/innerHeight-.5)*-10;T3.ty=(e.clientX/innerWidth-.5)*12;T3.last=performance.now()});
 addEventListener('deviceorientation',e=>{if(e.beta==null)return;T3.tx=Math.max(-9,Math.min(9,(e.beta-50)*-.3));T3.ty=Math.max(-10,Math.min(10,e.gamma*.4));T3.last=performance.now()});
 (function loop(t){const idle=t-T3.last>2500;const ax=idle?Math.sin(t/2300)*4:T3.tx,ay=idle?Math.cos(t/2900)*6:T3.ty;
