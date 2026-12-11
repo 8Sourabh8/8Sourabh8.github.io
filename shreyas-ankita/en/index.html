@@ -299,20 +299,21 @@ function setMus(on){mus.setAttribute('aria-pressed',on);mus.querySelector('span'
 function playMus(){au.volume=.75;const p=au.play();if(p)p.then(()=>setMus(true)).catch(()=>setMus(false))}
 mus.onclick=()=>{if(au.paused){playMus()}else{au.pause();setMus(false)}};
 function openGate(){if(gate.classList.contains('open'))return;gate.classList.add('open');document.body.classList.remove('locked');document.body.classList.add('opened');
-  playMus();const T=window.__ts||1;
+  playMus();const T=1/(window.__ts||1);
   setTimeout(()=>document.getElementById('hero').classList.add('go'),900*T);
-  setTimeout(()=>startPetals(80,8),1500*T);
+  setTimeout(()=>startPetals(60,8),1500*T);
   setTimeout(()=>gate.classList.add('gone'),2300*T);}
 window.__open=openGate;
 document.getElementById('openBtn').onclick=openGate;
 document.querySelectorAll('.nx').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth'}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');
-  if(e.target.id==='end')setTimeout(()=>startPetals(70,7),400*(window.__ts||1));io.unobserve(e.target)}}),{threshold:.25});
+  if(e.target.id==='end')setTimeout(()=>startPetals(50,7),400/(window.__ts||1));io.unobserve(e.target)}}),{threshold:.25});
 document.querySelectorAll('.rv').forEach(s=>io.observe(s));
-const T0=Date.parse('2026-12-25T11:00:00+05:30'),cd=document.querySelectorAll('#cd b');
-function tick(){let s=Math.max(0,Math.floor((T0-Date.now())/1000));
+const T0=Date.parse('2026-12-25T11:00:00+05:30'),cd=document.querySelectorAll('#cd b'),TS=window.__ts||1,D0=Date.now(),P0=performance.now();
+const now=()=>TS===1?Date.now():D0+(performance.now()-P0)*TS;
+function tick(){let s=Math.max(0,Math.floor((T0-now())/1000));
   if(s===0){document.getElementById('cd').outerHTML='<p class="big">Today is the day!</p>';return}
-  const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>cd[i].textContent=String(x).padStart(2,'0'));setTimeout(tick,1000)}
+  const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>cd[i].textContent=String(x).padStart(2,'0'));setTimeout(tick,250/TS)}
 tick();
 </script>
 </body></html>
