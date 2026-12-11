@@ -49,7 +49,8 @@ p,h1,h2,dd,dt{text-wrap:balance}
   background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 7%,rgba(255,220,200,.05) 10% 15%,rgba(0,0,0,.12) 20%);opacity:.55;transition:opacity 1.9s}
 .cur.l{transform-origin:0 50%}.cur.r{transform-origin:100% 50%}
 .cur.l{box-shadow:inset -14px 0 22px -12px rgba(20,0,0,.7)}.cur.r{box-shadow:inset 14px 0 22px -12px rgba(20,0,0,.7)}
-#gate.open .cur.l{transform:scaleX(.08)}#gate.open .cur.r{transform:scaleX(.08)}
+#gate{perspective:1300px;perspective-origin:50% 45%}
+#gate.open .cur.l{transform:rotateY(-104deg)}#gate.open .cur.r{transform:rotateY(104deg)}
 #gate.open .cur::after{opacity:1}
 #gate.gone{visibility:hidden}
 .gc{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -82,7 +83,7 @@ section{position:relative;text-align:center}
 h2.disp{margin:0;font-size:clamp(32px,9vw,40px)}
 
 /* hero */
-#hero .inner{padding-top:30px;padding-bottom:0}
+#hero .inner{padding-top:38px;padding-bottom:0}
 .med{position:relative;width:184px;height:184px;margin:0 auto}
 .med .ring{position:absolute;inset:0;width:100%;height:100%}
 .med .gan{position:absolute;left:50%;top:50%;width:118px;translate:-50% -46%}
@@ -158,6 +159,27 @@ html[lang=kn] .big span{font:800 30px/1.4 "Baloo Tamma 2",sans-serif}
 #mus[aria-pressed=false]{color:#c9a7a0;text-decoration:line-through}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body.opened #mus{display:inline-flex}
+
+/* ---------- depth: foil lettering, embossed coin, raised slabs, tilting stage ---------- */
+.disp,.foil{background:linear-gradient(180deg,#FFF4C9 0%,#F4D06E 34%,#C38A2A 52%,#F8DE8C 70%,#B27822 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(0 1px 0 #6b3d0c) drop-shadow(0 4px 3px rgba(25,0,0,.65))}
+.panel .disp,.panel h2{background:linear-gradient(180deg,#c0343c,#7a1118);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+.med::before{content:"";position:absolute;inset:-6px;border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#b0323a 0%,#7c151b 45%,#4a0a0f 100%);
+  box-shadow:inset 0 0 0 5px #e2b24f,inset 0 0 0 8px #8a5716,inset 0 0 0 10px #f6d784,inset 0 10px 18px rgba(255,230,200,.18),
+    inset 0 -12px 20px rgba(0,0,0,.45),0 6px 0 #6b3d0c,0 18px 30px rgba(0,0,0,.6)}
+.med .ring,.med .gan{z-index:1}
+.st path.sh{stroke-opacity:.75}
+.panel{box-shadow:0 2px 0 #e7cf9f,0 7px 0 #a77a35,0 9px 0 #6b4513,0 26px 40px rgba(0,0,0,.55)}
+.cd div{background:linear-gradient(180deg,#7d151b,#4d0b10);border:1.5px solid rgba(235,192,90,.8);box-shadow:0 5px 0 #2e0508,0 12px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,160,.35)}
+.maps,#openBtn,.pick{box-shadow:0 2px 0 #e7cf9f,0 7px 0 #a77a35,0 18px 26px rgba(0,0,0,.5)!important;transition:transform .15s,box-shadow .15s}
+.maps:active,#openBtn:active,.pick:active{transform:translateY(5px);box-shadow:0 2px 0 #a77a35,0 6px 12px rgba(0,0,0,.5)!important}
+.stage{perspective:1200px}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.z1{transform:translateZ(10px)}.z2{transform:translateZ(22px)}.z3{transform:translateZ(34px)}
+.cur{backface-visibility:hidden}
+
 #pc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 body.locked{overflow:hidden}
 
