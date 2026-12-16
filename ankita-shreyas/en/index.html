@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ankita & Shreyas – Engagement Invitation</title>
+<meta name="description" content="Friday, 25 December 2026 at 11:00 AM, Boliyanji. With the blessings of our elders, we invite you and your family.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shreyas &amp; Ankita">
+<meta property="og:title" content="Ankita & Shreyas – Engagement Invitation"><meta property="og:description" content="Friday, 25 December 2026 at 11:00 AM, Boliyanji. With the blessings of our elders, we invite you and your family.">
+<meta property="og:url" content="https://8sourabh8.github.io/ankita-shreyas/en/"><meta property="og:image" content="https://8sourabh8.github.io/ankita-shreyas/art/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#8E1B20">
+<link rel="icon" type="image/png" href="../art/icon.png"><link rel="apple-touch-icon" href="../art/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;700;800&family=Noto+Serif+Kannada:wght@500;600;700&family=Gloock&family=EB+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  auspicious, warm, plain-spoken; a Kannada family inviting elders to a nishchitartha
+   IDEA   the invitation is embroidered: Ilkal-saree red cloth, Kasuti cross-stitch in gold thread
+   COLOUR kumkum red cloth #8E1B20, deep #5C0F14, thread gold #EBC05A, ivory #FBEFD8, parrot green #46A271, marigold #F59A2E
+   TYPE   Baloo Tamma 2 / Gloock for names and headings; Noto Serif Kannada / EB Garamond for reading
+   LAYOUT one centred axis; every line, motif and table is symmetric about it */
+:root{--cloth:#8E1B20;--deep:#5C0F14;--gold:#EBC05A;--ivory:#FBEFD8;--green:#46A271;--mari:#F59A2E;--ink:#4A1418;--wine:#9A1F27}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#3d070b;color:var(--ivory);font:500 21px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+html[lang=kn] body{font:500 19.5px/1.8 "Noto Serif Kannada",serif}
+.cloth{background:var(--cloth) url(../art/cloth.jpg) center/384px repeat}
+.band{display:block;width:100%;height:30px}
+.st{display:block;margin:0 auto;overflow:visible;height:auto}
+.disp{font-weight:400;line-height:1.2;color:var(--gold);text-shadow:0 2px 0 rgba(50,4,8,.55)}
+html[lang=kn] .disp{font-family:"Baloo Tamma 2",sans-serif;font-weight:800;line-height:1.35}
+html[lang=en] .disp{font-family:Gloock,Georgia,serif}
+p{margin:0}
+p,h1,h2,dd,dt{text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* sewing: each stitch path is drawn along its length */
+.sew path{stroke-dasharray:1 1;stroke-dashoffset:1}
+.go .sew path{animation:sew var(--d,2.4s) var(--dl,0s) cubic-bezier(.45,.05,.35,1) forwards}
+.go .sew path.o{animation-delay:calc(var(--dl,0s) + .35s)}
+@keyframes sew{to{stroke-dashoffset:0}}
+.still .sew path{stroke-dasharray:none;stroke-dashoffset:0}
+.fade{opacity:0;transform:translateY(8px);transition:opacity 1s var(--fd,0s),transform 1s var(--fd,0s)}
+.go .fade{opacity:1;transform:none}
+.still .fade{opacity:1;transform:none;transition:none}
+
+/* ---------- gate: a temple curtain (tere) drawn aside ---------- */
+#gate{position:fixed;inset:0;z-index:50;display:flex;overflow:hidden}
+.cur{flex:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform 1.9s cubic-bezier(.7,0,.25,1);box-shadow:0 0 40px rgba(0,0,0,.45)}
+.cur::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 7%,rgba(255,220,200,.05) 10% 15%,rgba(0,0,0,.12) 20%);opacity:.55;transition:opacity 1.9s}
+.cur.l{transform-origin:0 50%}.cur.r{transform-origin:100% 50%}
+.cur.l{box-shadow:inset -14px 0 22px -12px rgba(20,0,0,.7)}.cur.r{box-shadow:inset 14px 0 22px -12px rgba(20,0,0,.7)}
+#gate{perspective:1300px;perspective-origin:50% 45%}
+#gate.open .cur.l{transform:rotateY(-104deg)}#gate.open .cur.r{transform:rotateY(104deg)}
+#gate.open .cur::after{opacity:1}
+#gate.gone{visibility:hidden}
+.gc{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:60px 24px;text-align:center;transition:opacity .6s}
+#gate.open .gc{opacity:0;pointer-events:none}
+.gc .sri{color:var(--gold);font-size:20px;letter-spacing:.04em}
+.gc .gt{font-size:22px;color:var(--ivory)}
+.gc .gn{font-size:clamp(34px,10vw,46px)}
+.gc .gd{font-size:21px;color:var(--ivory)}
+#openBtn{margin-top:18px;min-width:min(84vw,330px);min-height:86px;padding:12px 26px;border-radius:999px;border:3px solid var(--gold);
+  background:var(--ivory);color:var(--wine);font:inherit;font-weight:700;font-size:25px;line-height:1.25;cursor:pointer;
+  box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 0 0 3px var(--ivory),inset 0 0 0 5px rgba(154,31,39,.35);animation:pulse 2s ease-in-out infinite}
+html[lang=en] #openBtn{font-size:26px}
+#openBtn small{display:block;font-size:17px;font-weight:600;color:#7a3a2a}
+@keyframes pulse{50%{transform:scale(1.035)}}
+.lsw{position:fixed;right:12px;top:12px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;
+  border-radius:999px;background:rgba(251,239,216,.94);color:var(--wine);border:2px solid var(--gold);
+  font:700 18px "Noto Serif Kannada","EB Garamond",serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+
+/* ---------- page column ---------- */
+main{max-width:480px;margin:0 auto;position:relative;box-shadow:0 0 70px rgba(0,0,0,.6)}
+section{position:relative;text-align:center}
+.inner{padding:44px 24px 54px;display:flex;flex-direction:column;align-items:center}
+.nx{display:inline-flex;flex-direction:column;align-items:center;gap:0;margin-top:34px;min-height:64px;min-width:200px;padding:8px 26px;
+  border-radius:999px;border:2px solid var(--gold);background:rgba(92,15,20,.55);color:var(--ivory);font:inherit;font-size:19px;font-weight:600;
+  line-height:1.2;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+.nx svg{color:var(--gold)}
+@keyframes bob{50%{transform:translateY(5px)}}
+h2.disp{margin:0;font-size:clamp(32px,9vw,40px)}
+
+/* hero */
+#hero .inner{padding-top:38px;padding-bottom:0}
+.med{position:relative;width:184px;height:184px;margin:0 auto}
+.med .ring{position:absolute;inset:0;width:100%;height:100%}
+.med .gan{position:absolute;left:50%;top:50%;width:118px;translate:-50% -46%}
+.invoc{margin-top:16px;color:var(--gold);font-size:18px;letter-spacing:.03em}
+.event{margin-top:6px;font-size:23px;color:var(--ivory);letter-spacing:.02em}
+html[lang=kn] .event{font:700 25px/1.5 "Baloo Tamma 2",sans-serif;letter-spacing:.04em}
+html[lang=en] .event{font-variant:small-caps;letter-spacing:.12em;font-size:24px}
+.name{margin:10px 0 0;font-size:clamp(54px,16vw,68px)}
+.sur{margin-top:0;font-size:19px;color:#f6dcb6;letter-spacing:.03em}
+.lot{width:52px;margin:14px auto 4px}
+.when{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.when .d{font-size:21px;font-weight:600;color:var(--ivory)}
+.when .t{font-size:21px;color:var(--gold);font-weight:600}
+.when .p{font-size:20px;color:var(--ivory)}
+.temple{margin-top:26px;display:flex;align-items:flex-end;justify-content:center;gap:14px}
+.temple .gop{width:146px;margin:0}.temple .dee{width:64px;margin:0}
+.zig{width:100%;max-width:220px;margin:6px auto 0}
+
+/* letter on ivory cloth */
+#letter .inner{padding-top:56px}
+.panel{position:relative;width:100%;padding:46px 22px 34px;border-radius:6px;color:var(--ink);
+  background:var(--ivory) url(../art/ivory.jpg) center/384px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.panel::before,.panel::after{content:"";position:absolute;border-radius:4px;pointer-events:none}
+.panel::before{inset:9px;border:2px dashed var(--wine)}
+.panel::after{inset:14px;border:1.5px dashed #c79a3a}
+.panel .lotm{position:absolute;left:50%;top:-22px;translate:-50% 0;width:46px;background:var(--ivory);border-radius:50%;padding:0 4px}
+.shl{font-weight:700;color:var(--wine);font-size:20px;line-height:1.7}
+html[lang=kn] .shl{font:700 20px/1.75 "Noto Serif Kannada",serif}
+html[lang=en] .shl{font-style:italic;font-weight:600}
+.rule{width:64px;height:2px;margin:20px auto;background:repeating-linear-gradient(90deg,var(--wine) 0 6px,transparent 6px 10px)}
+.panel h2{margin:0 0 10px;font-size:30px;color:var(--wine);text-shadow:none}
+.letter p{margin:0 0 14px;font-size:19.5px;line-height:1.75}
+html[lang=en] .letter p{font-size:21px;line-height:1.55}
+.letter b{color:var(--wine)}
+.letter .nm{display:inline-block;margin:4px 0;font-size:23px}
+html[lang=kn] .letter .nm{font:700 23px/1.5 "Baloo Tamma 2",sans-serif}
+html[lang=en] .letter .nm{font:400 25px/1.35 Gloock,serif}
+.sign{margin-top:6px;font-size:18px;line-height:1.6}
+.sign b{display:block;font-size:21px;color:var(--wine)}
+
+/* muhurta */
+.big{margin-top:12px;font-size:24px;font-weight:700;color:var(--ivory);line-height:1.4}
+.big span{display:block;color:var(--gold);font-size:28px}
+html[lang=kn] .big span{font:800 30px/1.4 "Baloo Tamma 2",sans-serif}
+.cdh{margin-top:26px;font-size:18px;color:#f6dcb6}
+.cd{margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:360px}
+.cd div{padding:10px 0 8px;border-radius:8px;background:rgba(60,6,10,.45);border:1.5px dashed rgba(235,192,90,.75)}
+.cd b{display:block;font:700 30px/1.1 "EB Garamond",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd span{display:block;font-size:15px;color:var(--ivory);margin-top:2px}
+.pt{margin-top:28px;display:grid;grid-template-columns:1fr 18px 1fr;column-gap:10px;row-gap:8px;width:100%;max-width:360px;font-size:19px;align-items:center}
+.pt dt{text-align:right;color:#f6dcb6}.pt dd{margin:0;text-align:left;font-weight:700;color:var(--ivory)}
+.pt i{width:8px;height:8px;margin:auto;background:var(--gold);transform:rotate(45deg)}
+
+/* venue */
+.kal{width:68px;margin:0 auto 10px}
+.vname{margin-top:4px;font-size:clamp(46px,13vw,58px)}
+.maps{margin-top:24px;display:inline-flex;align-items:center;gap:12px;min-height:76px;padding:10px 28px 10px 22px;border-radius:999px;
+  background:var(--ivory);color:var(--wine);border:3px solid var(--gold);text-decoration:none;text-align:left;
+  box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.maps b{display:block;font-size:23px;line-height:1.25}
+.maps small{display:block;font-size:15px;color:#7a3a2a;line-height:1.3}
+
+/* end */
+.enda{margin-top:4px;font-size:clamp(34px,9.5vw,42px)}
+.endb{margin-top:12px;font-size:19.5px;color:var(--ivory);max-width:340px}
+.from{margin-top:28px;font-size:17px;color:#f6dcb6}
+.host{margin-top:2px;font-size:21px;font-weight:700;color:var(--gold)}
+.fam{margin-top:2px;font-size:18px;color:var(--ivory)}
+.lamps{margin-top:30px;display:flex;justify-content:center;gap:120px}
+.lamps .dee{width:56px;margin:0}
+#mus{position:fixed;right:12px;bottom:14px;z-index:40;width:54px;height:54px;padding:0;border-radius:50%;border:2px solid var(--gold);
+  background:rgba(92,15,20,.9);color:var(--gold);font:700 24px/1 serif;cursor:pointer;display:none;align-items:center;justify-content:center}
+#mus[aria-pressed=false]{color:#c9a7a0;text-decoration:line-through}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.opened #mus{display:inline-flex}
+
+/* ---------- depth: foil lettering, embossed coin, raised slabs, tilting stage ---------- */
+.disp,.foil{background:linear-gradient(180deg,#FFF4C9 0%,#F4D06E 34%,#C38A2A 52%,#F8DE8C 70%,#B27822 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(0 1px 0 #6b3d0c) drop-shadow(0 4px 3px rgba(25,0,0,.65))}
+.panel .disp,.panel h2{background:linear-gradient(180deg,#c0343c,#7a1118);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+.med::before{content:"";position:absolute;inset:-6px;border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#b0323a 0%,#7c151b 45%,#4a0a0f 100%);
+  box-shadow:inset 0 0 0 5px #e2b24f,inset 0 0 0 8px #8a5716,inset 0 0 0 10px #f6d784,inset 0 10px 18px rgba(255,230,200,.18),
+    inset 0 -12px 20px rgba(0,0,0,.45),0 6px 0 #6b3d0c,0 18px 30px rgba(0,0,0,.6)}
+.med .ring,.med .gan{z-index:1}
+.st path.sh{stroke-opacity:.75}
+.panel{box-shadow:0 2px 0 #e7cf9f,0 7px 0 #a77a35,0 9px 0 #6b4513,0 26px 40px rgba(0,0,0,.55)}
+.cd div{background:linear-gradient(180deg,#7d151b,#4d0b10);border:1.5px solid rgba(235,192,90,.8);box-shadow:0 5px 0 #2e0508,0 12px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,160,.35)}
+.maps,#openBtn,.pick{box-shadow:0 2px 0 #e7cf9f,0 7px 0 #a77a35,0 18px 26px rgba(0,0,0,.5)!important;transition:transform .15s,box-shadow .15s}
+.maps:active,#openBtn:active,.pick:active{transform:translateY(5px);box-shadow:0 2px 0 #a77a35,0 6px 12px rgba(0,0,0,.5)!important}
+.stage{perspective:1200px}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.z1{transform:translateZ(10px)}.z2{transform:translateZ(22px)}.z3{transform:translateZ(34px)}
+.cur{backface-visibility:hidden}
+
+/* Gemini 3D artwork layers */
+:root{--w:min(100vw,480px)}
+#hero{overflow:hidden;background:var(--cloth) url(../art/cloth.jpg) center/384px}
+.hbg{position:absolute;left:-14px;right:-14px;top:-14px;height:calc(var(--w)*1.653 + 28px);background:url(../art/g_ganesha.jpg) top center/100% 100% no-repeat;will-change:transform}
+.hbg::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:30%;background:linear-gradient(180deg,rgba(142,27,32,0),#8E1B20)}
+#hero .hin{position:relative;z-index:1;padding-top:calc(var(--w)*.80)}
+#hero .invoc{margin-top:0}
+#end{background:var(--cloth) url(../art/g_kalasha.jpg) bottom center/cover no-repeat;min-height:calc(var(--w)*1.70);display:flex;flex-direction:column;justify-content:space-between}
+#end .inner{padding-bottom:calc(var(--w)*.95)}
+
+#h3d{position:absolute;inset:0;opacity:0;transition:opacity .8s}#h3d.on{opacity:1}
+#p3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:46}
+#pc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+body.locked{overflow:hidden}
+</style></head>
+<body class="locked">
+<a class="lsw" href="../kn/" lang="kn">ಕನ್ನಡ</a>
+<div id="gate" role="dialog" aria-label="Engagement Invitation">
+  <div class="cur l cloth"><div><svg class="band" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="30" fill="#6d1116"/><rect y="1.2" width="600" height="1.8" fill="#E7B95A"/><rect y="3.6" width="600" height="3.6" fill="#2f7d55"/><rect y="7.8" width="600" height="14.4" fill="#FBEFD8"/><path d="M0.0 7.8L9.3 22.2L18.6 7.8ZM18.6 7.8L27.9 22.2L37.2 7.8ZM37.2 7.8L46.5 22.2L55.8 7.8ZM55.8 7.8L65.1 22.2L74.4 7.8ZM74.4 7.8L83.7 22.2L93.0 7.8ZM93.0 7.8L102.3 22.2L111.6 7.8ZM111.6 7.8L120.9 22.2L130.2 7.8ZM130.2 7.8L139.5 22.2L148.8 7.8ZM148.8 7.8L158.1 22.2L167.4 7.8ZM167.4 7.8L176.7 22.2L186.0 7.8ZM186.0 7.8L195.3 22.2L204.6 7.8ZM204.6 7.8L213.9 22.2L223.2 7.8ZM223.2 7.8L232.5 22.2L241.8 7.8ZM241.8 7.8L251.1 22.2L260.4 7.8ZM260.4 7.8L269.7 22.2L279.0 7.8ZM279.0 7.8L288.3 22.2L297.6 7.8ZM297.6 7.8L306.9 22.2L316.2 7.8ZM316.2 7.8L325.5 22.2L334.8 7.8ZM334.8 7.8L344.1 22.2L353.4 7.8ZM353.4 7.8L362.7 22.2L372.0 7.8ZM372.0 7.8L381.3 22.2L390.6 7.8ZM390.6 7.8L399.9 22.2L409.2 7.8ZM409.2 7.8L418.5 22.2L427.8 7.8ZM427.8 7.8L437.1 22.2L446.4 7.8ZM446.4 7.8L455.7 22.2L465.0 7.8ZM465.0 7.8L474.3 22.2L483.6 7.8ZM483.6 7.8L492.9 22.2L502.2 7.8ZM502.2 7.8L511.5 22.2L520.8 7.8ZM520.8 7.8L530.1 22.2L539.4 7.8ZM539.4 7.8L548.7 22.2L558.0 7.8ZM558.0 7.8L567.3 22.2L576.6 7.8ZM576.6 7.8L585.9 22.2L595.2 7.8ZM595.2 7.8L604.5 22.2L613.8 7.8ZM613.8 7.8L623.1 22.2L632.4 7.8Z" fill="#9a1f24"/><rect y="22.2" width="600" height="3.6" fill="#2f7d55"/><rect y="27.0" width="600" height="1.8" fill="#E7B95A"/></svg></div><div><svg class="band" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="30" fill="#6d1116"/><rect y="1.2" width="600" height="1.8" fill="#E7B95A"/><rect y="3.6" width="600" height="3.6" fill="#2f7d55"/><rect y="7.8" width="600" height="14.4" fill="#FBEFD8"/><path d="M0.0 7.8L9.3 22.2L18.6 7.8ZM18.6 7.8L27.9 22.2L37.2 7.8ZM37.2 7.8L46.5 22.2L55.8 7.8ZM55.8 7.8L65.1 22.2L74.4 7.8ZM74.4 7.8L83.7 22.2L93.0 7.8ZM93.0 7.8L102.3 22.2L111.6 7.8ZM111.6 7.8L120.9 22.2L130.2 7.8ZM130.2 7.8L139.5 22.2L148.8 7.8ZM148.8 7.8L158.1 22.2L167.4 7.8ZM167.4 7.8L176.7 22.2L186.0 7.8ZM186.0 7.8L195.3 22.2L204.6 7.8ZM204.6 7.8L213.9 22.2L223.2 7.8ZM223.2 7.8L232.5 22.2L241.8 7.8ZM241.8 7.8L251.1 22.2L260.4 7.8ZM260.4 7.8L269.7 22.2L279.0 7.8ZM279.0 7.8L288.3 22.2L297.6 7.8ZM297.6 7.8L306.9 22.2L316.2 7.8ZM316.2 7.8L325.5 22.2L334.8 7.8ZM334.8 7.8L344.1 22.2L353.4 7.8ZM353.4 7.8L362.7 22.2L372.0 7.8ZM372.0 7.8L381.3 22.2L390.6 7.8ZM390.6 7.8L399.9 22.2L409.2 7.8ZM409.2 7.8L418.5 22.2L427.8 7.8ZM427.8 7.8L437.1 22.2L446.4 7.8ZM446.4 7.8L455.7 22.2L465.0 7.8ZM465.0 7.8L474.3 22.2L483.6 7.8ZM483.6 7.8L492.9 22.2L502.2 7.8ZM502.2 7.8L511.5 22.2L520.8 7.8ZM520.8 7.8L530.1 22.2L539.4 7.8ZM539.4 7.8L548.7 22.2L558.0 7.8ZM558.0 7.8L567.3 22.2L576.6 7.8ZM576.6 7.8L585.9 22.2L595.2 7.8ZM595.2 7.8L604.5 22.2L613.8 7.8ZM613.8 7.8L623.1 22.2L632.4 7.8Z" fill="#9a1f24"/><rect y="22.2" width="600" height="3.6" fill="#2f7d55"/><rect y="27.0" width="600" height="1.8" fill="#E7B95A"/></svg></div></div>
+  <div class="cur r cloth"><div><svg class="band" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="30" fill="#6d1116"/><rect y="1.2" width="600" height="1.8" fill="#E7B95A"/><rect y="3.6" width="600" height="3.6" fill="#2f7d55"/><rect y="7.8" width="600" height="14.4" fill="#FBEFD8"/><path d="M0.0 7.8L9.3 22.2L18.6 7.8ZM18.6 7.8L27.9 22.2L37.2 7.8ZM37.2 7.8L46.5 22.2L55.8 7.8ZM55.8 7.8L65.1 22.2L74.4 7.8ZM74.4 7.8L83.7 22.2L93.0 7.8ZM93.0 7.8L102.3 22.2L111.6 7.8ZM111.6 7.8L120.9 22.2L130.2 7.8ZM130.2 7.8L139.5 22.2L148.8 7.8ZM148.8 7.8L158.1 22.2L167.4 7.8ZM167.4 7.8L176.7 22.2L186.0 7.8ZM186.0 7.8L195.3 22.2L204.6 7.8ZM204.6 7.8L213.9 22.2L223.2 7.8ZM223.2 7.8L232.5 22.2L241.8 7.8ZM241.8 7.8L251.1 22.2L260.4 7.8ZM260.4 7.8L269.7 22.2L279.0 7.8ZM279.0 7.8L288.3 22.2L297.6 7.8ZM297.6 7.8L306.9 22.2L316.2 7.8ZM316.2 7.8L325.5 22.2L334.8 7.8ZM334.8 7.8L344.1 22.2L353.4 7.8ZM353.4 7.8L362.7 22.2L372.0 7.8ZM372.0 7.8L381.3 22.2L390.6 7.8ZM390.6 7.8L399.9 22.2L409.2 7.8ZM409.2 7.8L418.5 22.2L427.8 7.8ZM427.8 7.8L437.1 22.2L446.4 7.8ZM446.4 7.8L455.7 22.2L465.0 7.8ZM465.0 7.8L474.3 22.2L483.6 7.8ZM483.6 7.8L492.9 22.2L502.2 7.8ZM502.2 7.8L511.5 22.2L520.8 7.8ZM520.8 7.8L530.1 22.2L539.4 7.8ZM539.4 7.8L548.7 22.2L558.0 7.8ZM558.0 7.8L567.3 22.2L576.6 7.8ZM576.6 7.8L585.9 22.2L595.2 7.8ZM595.2 7.8L604.5 22.2L613.8 7.8ZM613.8 7.8L623.1 22.2L632.4 7.8Z" fill="#9a1f24"/><rect y="22.2" width="600" height="3.6" fill="#2f7d55"/><rect y="27.0" width="600" height="1.8" fill="#E7B95A"/></svg></div><div><svg class="band" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="30" fill="#6d1116"/><rect y="1.2" width="600" height="1.8" fill="#E7B95A"/><rect y="3.6" width="600" height="3.6" fill="#2f7d55"/><rect y="7.8" width="600" height="14.4" fill="#FBEFD8"/><path d="M0.0 7.8L9.3 22.2L18.6 7.8ZM18.6 7.8L27.9 22.2L37.2 7.8ZM37.2 7.8L46.5 22.2L55.8 7.8ZM55.8 7.8L65.1 22.2L74.4 7.8ZM74.4 7.8L83.7 22.2L93.0 7.8ZM93.0 7.8L102.3 22.2L111.6 7.8ZM111.6 7.8L120.9 22.2L130.2 7.8ZM130.2 7.8L139.5 22.2L148.8 7.8ZM148.8 7.8L158.1 22.2L167.4 7.8ZM167.4 7.8L176.7 22.2L186.0 7.8ZM186.0 7.8L195.3 22.2L204.6 7.8ZM204.6 7.8L213.9 22.2L223.2 7.8ZM223.2 7.8L232.5 22.2L241.8 7.8ZM241.8 7.8L251.1 22.2L260.4 7.8ZM260.4 7.8L269.7 22.2L279.0 7.8ZM279.0 7.8L288.3 22.2L297.6 7.8ZM297.6 7.8L306.9 22.2L316.2 7.8ZM316.2 7.8L325.5 22.2L334.8 7.8ZM334.8 7.8L344.1 22.2L353.4 7.8ZM353.4 7.8L362.7 22.2L372.0 7.8ZM372.0 7.8L381.3 22.2L390.6 7.8ZM390.6 7.8L399.9 22.2L409.2 7.8ZM409.2 7.8L418.5 22.2L427.8 7.8ZM427.8 7.8L437.1 22.2L446.4 7.8ZM446.4 7.8L455.7 22.2L465.0 7.8ZM465.0 7.8L474.3 22.2L483.6 7.8ZM483.6 7.8L492.9 22.2L502.2 7.8ZM502.2 7.8L511.5 22.2L520.8 7.8ZM520.8 7.8L530.1 22.2L539.4 7.8ZM539.4 7.8L548.7 22.2L558.0 7.8ZM558.0 7.8L567.3 22.2L576.6 7.8ZM576.6 7.8L585.9 22.2L595.2 7.8ZM595.2 7.8L604.5 22.2L613.8 7.8ZM613.8 7.8L623.1 22.2L632.4 7.8Z" fill="#9a1f24"/><rect y="22.2" width="600" height="3.6" fill="#2f7d55"/><rect y="27.0" width="600" height="1.8" fill="#E7B95A"/></svg></div></div>
+  <div class="gc">
+    <svg class="st kal" viewBox="0 0 80.4 92.4" width="80" height="92" aria-hidden="true"  fill="none" stroke-linecap="round"><path d="M25.6 89.3L29.6 85.3M31.6 89.3L35.6 85.3M37.6 89.3L41.6 85.3M43.6 89.3L47.6 85.3M49.6 89.3L53.6 85.3M19.6 83.3L23.6 79.3M25.6 83.3L29.6 79.3M31.6 83.3L35.6 79.3M37.6 83.3L41.6 79.3M43.6 83.3L47.6 79.3M49.6 83.3L53.6 79.3M55.6 83.3L59.6 79.3M13.6 77.3L17.6 73.3M19.6 77.3L23.6 73.3M25.6 77.3L29.6 73.3M31.6 77.3L35.6 73.3M37.6 77.3L41.6 73.3M43.6 77.3L47.6 73.3M49.6 77.3L53.6 73.3M55.6 77.3L59.6 73.3M61.6 77.3L65.6 73.3M7.6 71.3L11.6 67.3M13.6 71.3L17.6 67.3M19.6 71.3L23.6 67.3M25.6 71.3L29.6 67.3M31.6 71.3L35.6 67.3M37.6 71.3L41.6 67.3M43.6 71.3L47.6 67.3M49.6 71.3L53.6 67.3M55.6 71.3L59.6 67.3M61.6 71.3L65.6 67.3M67.6 71.3L71.6 67.3M7.6 65.3L11.6 61.3M13.6 65.3L17.6 61.3M61.6 65.3L65.6 61.3M67.6 65.3L71.6 61.3M7.6 59.3L11.6 55.3M13.6 59.3L17.6 55.3M19.6 59.3L23.6 55.3M25.6 59.3L29.6 55.3M31.6 59.3L35.6 55.3M37.6 59.3L41.6 55.3M43.6 59.3L47.6 55.3M49.6 59.3L53.6 55.3M55.6 59.3L59.6 55.3M61.6 59.3L65.6 55.3M67.6 59.3L71.6 55.3M13.6 53.3L17.6 49.3M19.6 53.3L23.6 49.3M25.6 53.3L29.6 49.3M31.6 53.3L35.6 49.3M37.6 53.3L41.6 49.3M43.6 53.3L47.6 49.3M49.6 53.3L53.6 49.3M55.6 53.3L59.6 49.3M61.6 53.3L65.6 49.3M19.6 47.3L23.6 43.3M25.6 47.3L29.6 43.3M31.6 47.3L35.6 43.3M37.6 47.3L41.6 43.3M43.6 47.3L47.6 43.3M49.6 47.3L53.6 43.3M55.6 47.3L59.6 43.3M25.6 41.3L29.6 37.3M31.6 41.3L35.6 37.3M37.6 41.3L41.6 37.3M43.6 41.3L47.6 37.3M49.6 41.3L53.6 37.3M25.6 85.3L29.6 89.3M31.6 85.3L35.6 89.3M37.6 85.3L41.6 89.3M43.6 85.3L47.6 89.3M49.6 85.3L53.6 89.3M19.6 79.3L23.6 83.3M25.6 79.3L29.6 83.3M31.6 79.3L35.6 83.3M37.6 79.3L41.6 83.3M43.6 79.3L47.6 83.3M49.6 79.3L53.6 83.3M55.6 79.3L59.6 83.3M13.6 73.3L17.6 77.3M19.6 73.3L23.6 77.3M25.6 73.3L29.6 77.3M31.6 73.3L35.6 77.3M37.6 73.3L41.6 77.3M43.6 73.3L47.6 77.3M49.6 73.3L53.6 77.3M55.6 73.3L59.6 77.3M61.6 73.3L65.6 77.3M7.6 67.3L11.6 71.3M13.6 67.3L17.6 71.3M19.6 67.3L23.6 71.3M25.6 67.3L29.6 71.3M31.6 67.3L35.6 71.3M37.6 67.3L41.6 71.3M43.6 67.3L47.6 71.3M49.6 67.3L53.6 71.3M55.6 67.3L59.6 71.3M61.6 67.3L65.6 71.3M67.6 67.3L71.6 71.3M7.6 61.3L11.6 65.3M13.6 61.3L17.6 65.3M61.6 61.3L65.6 65.3M67.6 61.3L71.6 65.3M7.6 55.3L11.6 59.3M13.6 55.3L17.6 59.3M19.6 55.3L23.6 59.3M25.6 55.3L29.6 59.3M31.6 55.3L35.6 59.3M37.6 55.3L41.6 59.3M43.6 55.3L47.6 59.3M49.6 55.3L53.6 59.3M55.6 55.3L59.6 59.3M61.6 55.3L65.6 59.3M67.6 55.3L71.6 59.3M13.6 49.3L17.6 53.3M19.6 49.3L23.6 53.3M25.6 49.3L29.6 53.3M31.6 49.3L35.6 53.3M37.6 49.3L41.6 53.3M43.6 49.3L47.6 53.3M49.6 49.3L53.6 53.3M55.6 49.3L59.6 53.3M61.6 49.3L65.6 53.3M19.6 43.3L23.6 47.3M25.6 43.3L29.6 47.3M31.6 43.3L35.6 47.3M37.6 43.3L41.6 47.3M43.6 43.3L47.6 47.3M49.6 43.3L53.6 47.3M55.6 43.3L59.6 47.3M25.6 37.3L29.6 41.3M31.6 37.3L35.6 41.3M37.6 37.3L41.6 41.3M43.6 37.3L47.6 41.3M49.6 37.3L53.6 41.3M19.6 65.3L23.6 61.3M25.6 65.3L29.6 61.3M31.6 65.3L35.6 61.3M37.6 65.3L41.6 61.3M43.6 65.3L47.6 61.3M49.6 65.3L53.6 61.3M55.6 65.3L59.6 61.3M19.6 61.3L23.6 65.3M25.6 61.3L29.6 65.3M31.6 61.3L35.6 65.3M37.6 61.3L41.6 65.3M43.6 61.3L47.6 65.3M49.6 61.3L53.6 65.3M55.6 61.3L59.6 65.3M19.6 35.3L23.6 31.3M25.6 35.3L29.6 31.3M31.6 35.3L35.6 31.3M37.6 35.3L41.6 31.3M43.6 35.3L47.6 31.3M49.6 35.3L53.6 31.3M55.6 35.3L59.6 31.3M13.6 29.3L17.6 25.3M61.6 29.3L65.6 25.3M7.6 23.3L11.6 19.3M67.6 23.3L71.6 19.3M19.6 31.3L23.6 35.3M25.6 31.3L29.6 35.3M31.6 31.3L35.6 35.3M37.6 31.3L41.6 35.3M43.6 31.3L47.6 35.3M49.6 31.3L53.6 35.3M55.6 31.3L59.6 35.3M13.6 25.3L17.6 29.3M61.6 25.3L65.6 29.3M7.6 19.3L11.6 23.3M67.6 19.3L71.6 23.3M25.6 29.3L29.6 25.3M31.6 29.3L35.6 25.3M37.6 29.3L41.6 25.3M43.6 29.3L47.6 25.3M49.6 29.3L53.6 25.3M25.6 23.3L29.6 19.3M31.6 23.3L35.6 19.3M37.6 23.3L41.6 19.3M43.6 23.3L47.6 19.3M49.6 23.3L53.6 19.3M25.6 17.3L29.6 13.3M31.6 17.3L35.6 13.3M37.6 17.3L41.6 13.3M43.6 17.3L47.6 13.3M49.6 17.3L53.6 13.3M31.6 11.3L35.6 7.3M37.6 11.3L41.6 7.3M43.6 11.3L47.6 7.3M37.6 5.3L41.6 1.3M25.6 25.3L29.6 29.3M31.6 25.3L35.6 29.3M37.6 25.3L41.6 29.3M43.6 25.3L47.6 29.3M49.6 25.3L53.6 29.3M25.6 19.3L29.6 23.3M31.6 19.3L35.6 23.3M37.6 19.3L41.6 23.3M43.6 19.3L47.6 23.3M49.6 19.3L53.6 23.3M25.6 13.3L29.6 17.3M31.6 13.3L35.6 17.3M37.6 13.3L41.6 17.3M43.6 13.3L47.6 17.3M49.6 13.3L53.6 17.3M31.6 7.3L35.6 11.3M37.6 7.3L41.6 11.3M43.6 7.3L47.6 11.3M37.6 1.3L41.6 5.3" stroke="#3a0608" stroke-opacity=".55" stroke-width="1.89" transform="translate(0.42 0.72)" class="sh"/><path d="M25.6 89.3L29.6 85.3M31.6 89.3L35.6 85.3M37.6 89.3L41.6 85.3M43.6 89.3L47.6 85.3M49.6 89.3L53.6 85.3M19.6 83.3L23.6 79.3M25.6 83.3L29.6 79.3M31.6 83.3L35.6 79.3M37.6 83.3L41.6 79.3M43.6 83.3L47.6 79.3M49.6 83.3L53.6 79.3M55.6 83.3L59.6 79.3M13.6 77.3L17.6 73.3M19.6 77.3L23.6 73.3M25.6 77.3L29.6 73.3M31.6 77.3L35.6 73.3M37.6 77.3L41.6 73.3M43.6 77.3L47.6 73.3M49.6 77.3L53.6 73.3M55.6 77.3L59.6 73.3M61.6 77.3L65.6 73.3M7.6 71.3L11.6 67.3M13.6 71.3L17.6 67.3M19.6 71.3L23.6 67.3M25.6 71.3L29.6 67.3M31.6 71.3L35.6 67.3M37.6 71.3L41.6 67.3M43.6 71.3L47.6 67.3M49.6 71.3L53.6 67.3M55.6 71.3L59.6 67.3M61.6 71.3L65.6 67.3M67.6 71.3L71.6 67.3M7.6 65.3L11.6 61.3M13.6 65.3L17.6 61.3M61.6 65.3L65.6 61.3M67.6 65.3L71.6 61.3M7.6 59.3L11.6 55.3M13.6 59.3L17.6 55.3M19.6 59.3L23.6 55.3M25.6 59.3L29.6 55.3M31.6 59.3L35.6 55.3M37.6 59.3L41.6 55.3M43.6 59.3L47.6 55.3M49.6 59.3L53.6 55.3M55.6 59.3L59.6 55.3M61.6 59.3L65.6 55.3M67.6 59.3L71.6 55.3M13.6 53.3L17.6 49.3M19.6 53.3L23.6 49.3M25.6 53.3L29.6 49.3M31.6 53.3L35.6 49.3M37.6 53.3L41.6 49.3M43.6 53.3L47.6 49.3M49.6 53.3L53.6 49.3M55.6 53.3L59.6 49.3M61.6 53.3L65.6 49.3M19.6 47.3L23.6 43.3M25.6 47.3L29.6 43.3M31.6 47.3L35.6 43.3M37.6 47.3L41.6 43.3M43.6 47.3L47.6 43.3M49.6 47.3L53.6 43.3M55.6 47.3L59.6 43.3M25.6 41.3L29.6 37.3M31.6 41.3L35.6 37.3M37.6 41.3L41.6 37.3M43.6 41.3L47.6 37.3M49.6 41.3L53.6 37.3" stroke="#B98A2E" stroke-width="1.80" class="u"/><path d="M25.6 85.3L29.6 89.3M31.6 85.3L35.6 89.3M37.6 85.3L41.6 89.3M43.6 85.3L47.6 89.3M49.6 85.3L53.6 89.3M19.6 79.3L23.6 83.3M25.6 79.3L29.6 83.3M31.6 79.3L35.6 83.3M37.6 79.3L41.6 83.3M43.6 79.3L47.6 83.3M49.6 79.3L53.6 83.3M55.6 79.3L59.6 83.3M13.6 73.3L17.6 77.3M19.6 73.3L23.6 77.3M25.6 73.3L29.6 77.3M31.6 73.3L35.6 77.3M37.6 73.3L41.6 77.3M43.6 73.3L47.6 77.3M49.6 73.3L53.6 77.3M55.6 73.3L59.6 77.3M61.6 73.3L65.6 77.3M7.6 67.3L11.6 71.3M13.6 67.3L17.6 71.3M19.6 67.3L23.6 71.3M25.6 67.3L29.6 71.3M31.6 67.3L35.6 71.3M37.6 67.3L41.6 71.3M43.6 67.3L47.6 71.3M49.6 67.3L53.6 71.3M55.6 67.3L59.6 71.3M61.6 67.3L65.6 71.3M67.6 67.3L71.6 71.3M7.6 61.3L11.6 65.3M13.6 61.3L17.6 65.3M61.6 61.3L65.6 65.3M67.6 61.3L71.6 65.3M7.6 55.3L11.6 59.3M13.6 55.3L17.6 59.3M19.6 55.3L23.6 59.3M25.6 55.3L29.6 59.3M31.6 55.3L35.6 59.3M37.6 55.3L41.6 59.3M43.6 55.3L47.6 59.3M49.6 55.3L53.6 59.3M55.6 55.3L59.6 59.3M61.6 55.3L65.6 59.3M67.6 55.3L71.6 59.3M13.6 49.3L17.6 53.3M19.6 49.3L23.6 53.3M25.6 49.3L29.6 53.3M31.6 49.3L35.6 53.3M37.6 49.3L41.6 53.3M43.6 49.3L47.6 53.3M49.6 49.3L53.6 53.3M55.6 49.3L59.6 53.3M61.6 49.3L65.6 53.3M19.6 43.3L23.6 47.3M25.6 43.3L29.6 47.3M31.6 43.3L35.6 47.3M37.6 43.3L41.6 47.3M43.6 43.3L47.6 47.3M49.6 43.3L53.6 47.3M55.6 43.3L59.6 47.3M25.6 37.3L29.6 41.3M31.6 37.3L35.6 41.3M37.6 37.3L41.6 41.3M43.6 37.3L47.6 41.3M49.6 37.3L53.6 41.3" stroke="#EBC05A" stroke-width="1.80" class="o"/><path d="M25.8 85.1L29.0 88.3M31.8 85.1L35.0 88.3M37.8 85.1L41.0 88.3M43.8 85.1L47.0 88.3M49.8 85.1L53.0 88.3M19.8 79.1L23.0 82.3M25.8 79.1L29.0 82.3M31.8 79.1L35.0 82.3M37.8 79.1L41.0 82.3M43.8 79.1L47.0 82.3M49.8 79.1L53.0 82.3M55.8 79.1L59.0 82.3M13.8 73.1L17.0 76.3M19.8 73.1L23.0 76.3M25.8 73.1L29.0 76.3M31.8 73.1L35.0 76.3M37.8 73.1L41.0 76.3M43.8 73.1L47.0 76.3M49.8 73.1L53.0 76.3M55.8 73.1L59.0 76.3M61.8 73.1L65.0 76.3M7.8 67.1L11.0 70.3M13.8 67.1L17.0 70.3M19.8 67.1L23.0 70.3M25.8 67.1L29.0 70.3M31.8 67.1L35.0 70.3M37.8 67.1L41.0 70.3M43.8 67.1L47.0 70.3M49.8 67.1L53.0 70.3M55.8 67.1L59.0 70.3M61.8 67.1L65.0 70.3M67.8 67.1L71.0 70.3M7.8 61.1L11.0 64.3M13.8 61.1L17.0 64.3M61.8 61.1L65.0 64.3M67.8 61.1L71.0 64.3M7.8 55.1L11.0 58.3M13.8 55.1L17.0 58.3M19.8 55.1L23.0 58.3M25.8 55.1L29.0 58.3M31.8 55.1L35.0 58.3M37.8 55.1L41.0 58.3M43.8 55.1L47.0 58.3M49.8 55.1L53.0 58.3M55.8 55.1L59.0 58.3M61.8 55.1L65.0 58.3M67.8 55.1L71.0 58.3M13.8 49.1L17.0 52.3M19.8 49.1L23.0 52.3M25.8 49.1L29.0 52.3M31.8 49.1L35.0 52.3M37.8 49.1L41.0 52.3M43.8 49.1L47.0 52.3M49.8 49.1L53.0 52.3M55.8 49.1L59.0 52.3M61.8 49.1L65.0 52.3M19.8 43.1L23.0 46.3M25.8 43.1L29.0 46.3M31.8 43.1L35.0 46.3M37.8 43.1L41.0 46.3M43.8 43.1L47.0 46.3M49.8 43.1L53.0 46.3M55.8 43.1L59.0 46.3M25.8 37.1L29.0 40.3M31.8 37.1L35.0 40.3M37.8 37.1L41.0 40.3M43.8 37.1L47.0 40.3M49.8 37.1L53.0 40.3" stroke="#FFEBB0" stroke-opacity=".75" stroke-width="0.58" class="o"/><path d="M19.6 65.3L23.6 61.3M25.6 65.3L29.6 61.3M31.6 65.3L35.6 61.3M37.6 65.3L41.6 61.3M43.6 65.3L47.6 61.3M49.6 65.3L53.6 61.3M55.6 65.3L59.6 61.3" stroke="#C76A17" stroke-width="1.80" class="u"/><path d="M19.6 61.3L23.6 65.3M25.6 61.3L29.6 65.3M31.6 61.3L35.6 65.3M37.6 61.3L41.6 65.3M43.6 61.3L47.6 65.3M49.6 61.3L53.6 65.3M55.6 61.3L59.6 65.3" stroke="#F59A2E" stroke-width="1.80" class="o"/><path d="M19.8 61.1L23.0 64.3M25.8 61.1L29.0 64.3M31.8 61.1L35.0 64.3M37.8 61.1L41.0 64.3M43.8 61.1L47.0 64.3M49.8 61.1L53.0 64.3M55.8 61.1L59.0 64.3" stroke="#FFD08A" stroke-opacity=".75" stroke-width="0.58" class="o"/><path d="M19.6 35.3L23.6 31.3M25.6 35.3L29.6 31.3M31.6 35.3L35.6 31.3M37.6 35.3L41.6 31.3M43.6 35.3L47.6 31.3M49.6 35.3L53.6 31.3M55.6 35.3L59.6 31.3M13.6 29.3L17.6 25.3M61.6 29.3L65.6 25.3M7.6 23.3L11.6 19.3M67.6 23.3L71.6 19.3" stroke="#2C7650" stroke-width="1.80" class="u"/><path d="M19.6 31.3L23.6 35.3M25.6 31.3L29.6 35.3M31.6 31.3L35.6 35.3M37.6 31.3L41.6 35.3M43.6 31.3L47.6 35.3M49.6 31.3L53.6 35.3M55.6 31.3L59.6 35.3M13.6 25.3L17.6 29.3M61.6 25.3L65.6 29.3M7.6 19.3L11.6 23.3M67.6 19.3L71.6 23.3" stroke="#46A271" stroke-width="1.80" class="o"/><path d="M19.8 31.1L23.0 34.3M25.8 31.1L29.0 34.3M31.8 31.1L35.0 34.3M37.8 31.1L41.0 34.3M43.8 31.1L47.0 34.3M49.8 31.1L53.0 34.3M55.8 31.1L59.0 34.3M13.8 25.1L17.0 28.3M61.8 25.1L65.0 28.3M7.8 19.1L11.0 22.3M67.8 19.1L71.0 22.3" stroke="#9EDDB8" stroke-opacity=".75" stroke-width="0.58" class="o"/><path d="M25.6 29.3L29.6 25.3M31.6 29.3L35.6 25.3M37.6 29.3L41.6 25.3M43.6 29.3L47.6 25.3M49.6 29.3L53.6 25.3M25.6 23.3L29.6 19.3M31.6 23.3L35.6 19.3M37.6 23.3L41.6 19.3M43.6 23.3L47.6 19.3M49.6 23.3L53.6 19.3M25.6 17.3L29.6 13.3M31.6 17.3L35.6 13.3M37.6 17.3L41.6 13.3M43.6 17.3L47.6 13.3M49.6 17.3L53.6 13.3M31.6 11.3L35.6 7.3M37.6 11.3L41.6 7.3M43.6 11.3L47.6 7.3M37.6 5.3L41.6 1.3" stroke="#D8C39F" stroke-width="1.80" class="u"/><path d="M25.6 25.3L29.6 29.3M31.6 25.3L35.6 29.3M37.6 25.3L41.6 29.3M43.6 25.3L47.6 29.3M49.6 25.3L53.6 29.3M25.6 19.3L29.6 23.3M31.6 19.3L35.6 23.3M37.6 19.3L41.6 23.3M43.6 19.3L47.6 23.3M49.6 19.3L53.6 23.3M25.6 13.3L29.6 17.3M31.6 13.3L35.6 17.3M37.6 13.3L41.6 17.3M43.6 13.3L47.6 17.3M49.6 13.3L53.6 17.3M31.6 7.3L35.6 11.3M37.6 7.3L41.6 11.3M43.6 7.3L47.6 11.3M37.6 1.3L41.6 5.3" stroke="#FBEFD8" stroke-width="1.80" class="o"/><path d="M25.8 25.1L29.0 28.3M31.8 25.1L35.0 28.3M37.8 25.1L41.0 28.3M43.8 25.1L47.0 28.3M49.8 25.1L53.0 28.3M25.8 19.1L29.0 22.3M31.8 19.1L35.0 22.3M37.8 19.1L41.0 22.3M43.8 19.1L47.0 22.3M49.8 19.1L53.0 22.3M25.8 13.1L29.0 16.3M31.8 13.1L35.0 16.3M37.8 13.1L41.0 16.3M43.8 13.1L47.0 16.3M49.8 13.1L53.0 16.3M31.8 7.1L35.0 10.3M37.8 7.1L41.0 10.3M43.8 7.1L47.0 10.3M37.8 1.1L41.0 4.3" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="0.58" class="o"/></svg>
+    <p class="sri">|| Shri ||</p>
+    <p class="gt">Engagement Invitation</p>
+    <p class="gn disp">Ankita &amp; Shreyas</p>
+    <p class="gd">25 December 2026</p>
+    <button id="openBtn" type="button">Open the invitation<small>Tap here</small></button>
+  </div>
+</div>
+<main class="cloth">
+<section id="hero">
+<div class="hbg" id="hbg" role="img" aria-label="Brass Lord Ganesha with lamps and flower garlands"></div>
+<div class="band-wrap" style="position:relative;z-index:2"><svg class="band" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="30" fill="#6d1116"/><rect y="1.2" width="600" height="1.8" fill="#E7B95A"/><rect y="3.6" width="600" height="3.6" fill="#2f7d55"/><rect y="7.8" width="600" height="14.4" fill="#FBEFD8"/><path d="M0.0 7.8L9.3 22.2L18.6 7.8ZM18.6 7.8L27.9 22.2L37.2 7.8ZM37.2 7.8L46.5 22.2L55.8 7.8ZM55.8 7.8L65.1 22.2L74.4 7.8ZM74.4 7.8L83.7 22.2L93.0 7.8ZM93.0 7.8L102.3 22.2L111.6 7.8ZM111.6 7.8L120.9 22.2L130.2 7.8ZM130.2 7.8L139.5 22.2L148.8 7.8ZM148.8 7.8L158.1 22.2L167.4 7.8ZM167.4 7.8L176.7 22.2L186.0 7.8ZM186.0 7.8L195.3 22.2L204.6 7.8ZM204.6 7.8L213.9 22.2L223.2 7.8ZM223.2 7.8L232.5 22.2L241.8 7.8ZM241.8 7.8L251.1 22.2L260.4 7.8ZM260.4 7.8L269.7 22.2L279.0 7.8ZM279.0 7.8L288.3 22.2L297.6 7.8ZM297.6 7.8L306.9 22.2L316.2 7.8ZM316.2 7.8L325.5 22.2L334.8 7.8ZM334.8 7.8L344.1 22.2L353.4 7.8ZM353.4 7.8L362.7 22.2L372.0 7.8ZM372.0 7.8L381.3 22.2L390.6 7.8ZM390.6 7.8L399.9 22.2L409.2 7.8ZM409.2 7.8L418.5 22.2L427.8 7.8ZM427.8 7.8L437.1 22.2L446.4 7.8ZM446.4 7.8L455.7 22.2L465.0 7.8ZM465.0 7.8L474.3 22.2L483.6 7.8ZM483.6 7.8L492.9 22.2L502.2 7.8ZM502.2 7.8L511.5 22.2L520.8 7.8ZM520.8 7.8L530.1 22.2L539.4 7.8ZM539.4 7.8L548.7 22.2L558.0 7.8ZM558.0 7.8L567.3 22.2L576.6 7.8ZM576.6 7.8L585.9 22.2L595.2 7.8ZM595.2 7.8L604.5 22.2L613.8 7.8ZM613.8 7.8L623.1 22.2L632.4 7.8Z" fill="#9a1f24"/><rect y="22.2" width="600" height="3.6" fill="#2f7d55"/><rect y="27.0" width="600" height="1.8" fill="#E7B95A"/></svg></div>
+<div class="inner stage hin"><div class="tilt" id="tilt">
+  <p class="invoc fade z1" style="--fd:.2s">|| Shri Ganeshaya Namah ||</p>
+  <p class="event fade z1" style="--fd:.4s">Engagement Ceremony</p>
+  <h1 class="name disp fade z2" style="--fd:.7s">Ankita</h1>
+  <p class="sur fade z1" style="--fd:.9s">Atikukke</p>
+  <div class="z1" style="--dl:1s;--d:1.6s"><svg class="st lot sew" viewBox="0 0 53.6 53.6" width="54" height="54" aria-hidden="true"  fill="none" stroke-linecap="round"><path d="M25.0 51.6L27.8 48.8M25.0 35.6L27.8 32.8M21.0 31.6L23.8 28.8M29.0 31.6L31.8 28.8M1.0 27.6L3.8 24.8M17.0 27.6L19.8 24.8M33.0 27.6L35.8 24.8M49.0 27.6L51.8 24.8M21.0 23.6L23.8 20.8M29.0 23.6L31.8 20.8M25.0 19.6L27.8 16.8M25.0 3.6L27.8 0.8M25.0 48.8L27.8 51.6M25.0 32.8L27.8 35.6M21.0 28.8L23.8 31.6M29.0 28.8L31.8 31.6M1.0 24.8L3.8 27.6M17.0 24.8L19.8 27.6M33.0 24.8L35.8 27.6M49.0 24.8L51.8 27.6M21.0 20.8L23.8 23.6M29.0 20.8L31.8 23.6M25.0 16.8L27.8 19.6M25.0 0.8L27.8 3.6M21.0 47.6L23.8 44.8M25.0 47.6L27.8 44.8M29.0 47.6L31.8 44.8M21.0 43.6L23.8 40.8M25.0 43.6L27.8 40.8M29.0 43.6L31.8 40.8M25.0 39.6L27.8 36.8M5.0 31.6L7.8 28.8M9.0 31.6L11.8 28.8M41.0 31.6L43.8 28.8M45.0 31.6L47.8 28.8M5.0 27.6L7.8 24.8M9.0 27.6L11.8 24.8M13.0 27.6L15.8 24.8M37.0 27.6L39.8 24.8M41.0 27.6L43.8 24.8M45.0 27.6L47.8 24.8M5.0 23.6L7.8 20.8M9.0 23.6L11.8 20.8M41.0 23.6L43.8 20.8M45.0 23.6L47.8 20.8M25.0 15.6L27.8 12.8M21.0 11.6L23.8 8.8M25.0 11.6L27.8 8.8M29.0 11.6L31.8 8.8M21.0 7.6L23.8 4.8M25.0 7.6L27.8 4.8M29.0 7.6L31.8 4.8M21.0 44.8L23.8 47.6M25.0 44.8L27.8 47.6M29.0 44.8L31.8 47.6M21.0 40.8L23.8 43.6M25.0 40.8L27.8 43.6M29.0 40.8L31.8 43.6M25.0 36.8L27.8 39.6M5.0 28.8L7.8 31.6M9.0 28.8L11.8 31.6M41.0 28.8L43.8 31.6M45.0 28.8L47.8 31.6M5.0 24.8L7.8 27.6M9.0 24.8L11.8 27.6M13.0 24.8L15.8 27.6M37.0 24.8L39.8 27.6M41.0 24.8L43.8 27.6M45.0 24.8L47.8 27.6M5.0 20.8L7.8 23.6M9.0 20.8L11.8 23.6M41.0 20.8L43.8 23.6M45.0 20.8L47.8 23.6M25.0 12.8L27.8 15.6M21.0 8.8L23.8 11.6M25.0 8.8L27.8 11.6M29.0 8.8L31.8 11.6M21.0 4.8L23.8 7.6M25.0 4.8L27.8 7.6M29.0 4.8L31.8 7.6M9.0 43.6L11.8 40.8M41.0 43.6L43.8 40.8M13.0 39.6L15.8 36.8M37.0 39.6L39.8 36.8M17.0 35.6L19.8 32.8M33.0 35.6L35.8 32.8M17.0 19.6L19.8 16.8M33.0 19.6L35.8 16.8M13.0 15.6L15.8 12.8M37.0 15.6L39.8 12.8M9.0 11.6L11.8 8.8M41.0 11.6L43.8 8.8M9.0 40.8L11.8 43.6M41.0 40.8L43.8 43.6M13.0 36.8L15.8 39.6M37.0 36.8L39.8 39.6M17.0 32.8L19.8 35.6M33.0 32.8L35.8 35.6M17.0 16.8L19.8 19.6M33.0 16.8L35.8 19.6M13.0 12.8L15.8 15.6M37.0 12.8L39.8 15.6M9.0 8.8L11.8 11.6M41.0 8.8L43.8 11.6M25.0 31.6L27.8 28.8M21.0 27.6L23.8 24.8M25.0 27.6L27.8 24.8M29.0 27.6L31.8 24.8M25.0 23.6L27.8 20.8M25.0 28.8L27.8 31.6M21.0 24.8L23.8 27.6M25.0 24.8L27.8 27.6M29.0 24.8L31.8 27.6M25.0 20.8L27.8 23.6" stroke="#3a0608" stroke-opacity=".55" stroke-width="1.26" transform="translate(0.28 0.48)" class="sh" pathLength="1"/><path d="M25.0 51.6L27.8 48.8M25.0 35.6L27.8 32.8M21.0 31.6L23.8 28.8M29.0 31.6L31.8 28.8M1.0 27.6L3.8 24.8M17.0 27.6L19.8 24.8M33.0 27.6L35.8 24.8M49.0 27.6L51.8 24.8M21.0 23.6L23.8 20.8M29.0 23.6L31.8 20.8M25.0 19.6L27.8 16.8M25.0 3.6L27.8 0.8" stroke="#B98A2E" stroke-width="1.20" class="u" pathLength="1"/><path d="M25.0 48.8L27.8 51.6M25.0 32.8L27.8 35.6M21.0 28.8L23.8 31.6M29.0 28.8L31.8 31.6M1.0 24.8L3.8 27.6M17.0 24.8L19.8 27.6M33.0 24.8L35.8 27.6M49.0 24.8L51.8 27.6M21.0 20.8L23.8 23.6M29.0 20.8L31.8 23.6M25.0 16.8L27.8 19.6M25.0 0.8L27.8 3.6" stroke="#EBC05A" stroke-width="1.20" class="o" pathLength="1"/><path d="M25.2 48.7L27.4 50.9M25.2 32.7L27.4 34.9M21.2 28.7L23.4 30.9M29.2 28.7L31.4 30.9M1.2 24.7L3.4 26.9M17.2 24.7L19.4 26.9M33.2 24.7L35.4 26.9M49.2 24.7L51.4 26.9M21.2 20.7L23.4 22.9M29.2 20.7L31.4 22.9M25.2 16.7L27.4 18.9M25.2 0.7L27.4 2.9" stroke="#FFEBB0" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/><path d="M21.0 47.6L23.8 44.8M25.0 47.6L27.8 44.8M29.0 47.6L31.8 44.8M21.0 43.6L23.8 40.8M25.0 43.6L27.8 40.8M29.0 43.6L31.8 40.8M25.0 39.6L27.8 36.8M5.0 31.6L7.8 28.8M9.0 31.6L11.8 28.8M41.0 31.6L43.8 28.8M45.0 31.6L47.8 28.8M5.0 27.6L7.8 24.8M9.0 27.6L11.8 24.8M13.0 27.6L15.8 24.8M37.0 27.6L39.8 24.8M41.0 27.6L43.8 24.8M45.0 27.6L47.8 24.8M5.0 23.6L7.8 20.8M9.0 23.6L11.8 20.8M41.0 23.6L43.8 20.8M45.0 23.6L47.8 20.8M25.0 15.6L27.8 12.8M21.0 11.6L23.8 8.8M25.0 11.6L27.8 8.8M29.0 11.6L31.8 8.8M21.0 7.6L23.8 4.8M25.0 7.6L27.8 4.8M29.0 7.6L31.8 4.8" stroke="#D8C39F" stroke-width="1.20" class="u" pathLength="1"/><path d="M21.0 44.8L23.8 47.6M25.0 44.8L27.8 47.6M29.0 44.8L31.8 47.6M21.0 40.8L23.8 43.6M25.0 40.8L27.8 43.6M29.0 40.8L31.8 43.6M25.0 36.8L27.8 39.6M5.0 28.8L7.8 31.6M9.0 28.8L11.8 31.6M41.0 28.8L43.8 31.6M45.0 28.8L47.8 31.6M5.0 24.8L7.8 27.6M9.0 24.8L11.8 27.6M13.0 24.8L15.8 27.6M37.0 24.8L39.8 27.6M41.0 24.8L43.8 27.6M45.0 24.8L47.8 27.6M5.0 20.8L7.8 23.6M9.0 20.8L11.8 23.6M41.0 20.8L43.8 23.6M45.0 20.8L47.8 23.6M25.0 12.8L27.8 15.6M21.0 8.8L23.8 11.6M25.0 8.8L27.8 11.6M29.0 8.8L31.8 11.6M21.0 4.8L23.8 7.6M25.0 4.8L27.8 7.6M29.0 4.8L31.8 7.6" stroke="#FBEFD8" stroke-width="1.20" class="o" pathLength="1"/><path d="M21.2 44.7L23.4 46.9M25.2 44.7L27.4 46.9M29.2 44.7L31.4 46.9M21.2 40.7L23.4 42.9M25.2 40.7L27.4 42.9M29.2 40.7L31.4 42.9M25.2 36.7L27.4 38.9M5.2 28.7L7.4 30.9M9.2 28.7L11.4 30.9M41.2 28.7L43.4 30.9M45.2 28.7L47.4 30.9M5.2 24.7L7.4 26.9M9.2 24.7L11.4 26.9M13.2 24.7L15.4 26.9M37.2 24.7L39.4 26.9M41.2 24.7L43.4 26.9M45.2 24.7L47.4 26.9M5.2 20.7L7.4 22.9M9.2 20.7L11.4 22.9M41.2 20.7L43.4 22.9M45.2 20.7L47.4 22.9M25.2 12.7L27.4 14.9M21.2 8.7L23.4 10.9M25.2 8.7L27.4 10.9M29.2 8.7L31.4 10.9M21.2 4.7L23.4 6.9M25.2 4.7L27.4 6.9M29.2 4.7L31.4 6.9" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/><path d="M9.0 43.6L11.8 40.8M41.0 43.6L43.8 40.8M13.0 39.6L15.8 36.8M37.0 39.6L39.8 36.8M17.0 35.6L19.8 32.8M33.0 35.6L35.8 32.8M17.0 19.6L19.8 16.8M33.0 19.6L35.8 16.8M13.0 15.6L15.8 12.8M37.0 15.6L39.8 12.8M9.0 11.6L11.8 8.8M41.0 11.6L43.8 8.8" stroke="#2C7650" stroke-width="1.20" class="u" pathLength="1"/><path d="M9.0 40.8L11.8 43.6M41.0 40.8L43.8 43.6M13.0 36.8L15.8 39.6M37.0 36.8L39.8 39.6M17.0 32.8L19.8 35.6M33.0 32.8L35.8 35.6M17.0 16.8L19.8 19.6M33.0 16.8L35.8 19.6M13.0 12.8L15.8 15.6M37.0 12.8L39.8 15.6M9.0 8.8L11.8 11.6M41.0 8.8L43.8 11.6" stroke="#46A271" stroke-width="1.20" class="o" pathLength="1"/><path d="M9.2 40.7L11.4 42.9M41.2 40.7L43.4 42.9M13.2 36.7L15.4 38.9M37.2 36.7L39.4 38.9M17.2 32.7L19.4 34.9M33.2 32.7L35.4 34.9M17.2 16.7L19.4 18.9M33.2 16.7L35.4 18.9M13.2 12.7L15.4 14.9M37.2 12.7L39.4 14.9M9.2 8.7L11.4 10.9M41.2 8.7L43.4 10.9" stroke="#9EDDB8" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/><path d="M25.0 31.6L27.8 28.8M21.0 27.6L23.8 24.8M25.0 27.6L27.8 24.8M29.0 27.6L31.8 24.8M25.0 23.6L27.8 20.8" stroke="#C76A17" stroke-width="1.20" class="u" pathLength="1"/><path d="M25.0 28.8L27.8 31.6M21.0 24.8L23.8 27.6M25.0 24.8L27.8 27.6M29.0 24.8L31.8 27.6M25.0 20.8L27.8 23.6" stroke="#F59A2E" stroke-width="1.20" class="o" pathLength="1"/><path d="M25.2 28.7L27.4 30.9M21.2 24.7L23.4 26.9M25.2 24.7L27.4 26.9M29.2 24.7L31.4 26.9M25.2 20.7L27.4 22.9" stroke="#FFD08A" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/></svg></div>
+  <h1 class="name disp fade z2" style="--fd:1.3s;margin-top:0">Shreyas</h1>
+  <p class="sur fade z1" style="--fd:1.5s">Joshi</p>
+  <div class="when fade z1" style="--fd:1.8s"><p class="d">Friday, 25 December 2026</p><p class="t">11:00 in the morning</p><p class="p">Boliyanji</p></div>
+</div></div><div style="padding-bottom:48px;margin-top:-20px"><button class="nx" data-to="letter">Next<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></section>
+<section id="letter" class="rv"><div class="inner">
+<div class="panel">
+  <svg class="st lotm" viewBox="0 0 45.6 45.6" width="46" height="46" aria-hidden="true"  fill="none" stroke-linecap="round"><path d="M21.3 43.8L23.6 41.5M21.3 30.2L23.6 27.9M17.9 26.8L20.2 24.5M24.7 26.8L27.0 24.5M0.9 23.4L3.2 21.1M14.5 23.4L16.8 21.1M28.1 23.4L30.4 21.1M41.7 23.4L44.0 21.1M17.9 20.0L20.2 17.7M24.7 20.0L27.0 17.7M21.3 16.6L23.6 14.3M21.3 3.0L23.6 0.7M21.3 41.5L23.6 43.8M21.3 27.9L23.6 30.2M17.9 24.5L20.2 26.8M24.7 24.5L27.0 26.8M0.9 21.1L3.2 23.4M14.5 21.1L16.8 23.4M28.1 21.1L30.4 23.4M41.7 21.1L44.0 23.4M17.9 17.7L20.2 20.0M24.7 17.7L27.0 20.0M21.3 14.3L23.6 16.6M21.3 0.7L23.6 3.0M17.9 40.4L20.2 38.1M21.3 40.4L23.6 38.1M24.7 40.4L27.0 38.1M17.9 37.0L20.2 34.7M21.3 37.0L23.6 34.7M24.7 37.0L27.0 34.7M21.3 33.6L23.6 31.3M4.3 26.8L6.6 24.5M7.7 26.8L10.0 24.5M34.9 26.8L37.2 24.5M38.3 26.8L40.6 24.5M4.3 23.4L6.6 21.1M7.7 23.4L10.0 21.1M11.1 23.4L13.4 21.1M31.5 23.4L33.8 21.1M34.9 23.4L37.2 21.1M38.3 23.4L40.6 21.1M4.3 20.0L6.6 17.7M7.7 20.0L10.0 17.7M34.9 20.0L37.2 17.7M38.3 20.0L40.6 17.7M21.3 13.2L23.6 10.9M17.9 9.8L20.2 7.5M21.3 9.8L23.6 7.5M24.7 9.8L27.0 7.5M17.9 6.4L20.2 4.1M21.3 6.4L23.6 4.1M24.7 6.4L27.0 4.1M17.9 38.1L20.2 40.4M21.3 38.1L23.6 40.4M24.7 38.1L27.0 40.4M17.9 34.7L20.2 37.0M21.3 34.7L23.6 37.0M24.7 34.7L27.0 37.0M21.3 31.3L23.6 33.6M4.3 24.5L6.6 26.8M7.7 24.5L10.0 26.8M34.9 24.5L37.2 26.8M38.3 24.5L40.6 26.8M4.3 21.1L6.6 23.4M7.7 21.1L10.0 23.4M11.1 21.1L13.4 23.4M31.5 21.1L33.8 23.4M34.9 21.1L37.2 23.4M38.3 21.1L40.6 23.4M4.3 17.7L6.6 20.0M7.7 17.7L10.0 20.0M34.9 17.7L37.2 20.0M38.3 17.7L40.6 20.0M21.3 10.9L23.6 13.2M17.9 7.5L20.2 9.8M21.3 7.5L23.6 9.8M24.7 7.5L27.0 9.8M17.9 4.1L20.2 6.4M21.3 4.1L23.6 6.4M24.7 4.1L27.0 6.4M7.7 37.0L10.0 34.7M34.9 37.0L37.2 34.7M11.1 33.6L13.4 31.3M31.5 33.6L33.8 31.3M14.5 30.2L16.8 27.9M28.1 30.2L30.4 27.9M14.5 16.6L16.8 14.3M28.1 16.6L30.4 14.3M11.1 13.2L13.4 10.9M31.5 13.2L33.8 10.9M7.7 9.8L10.0 7.5M34.9 9.8L37.2 7.5M7.7 34.7L10.0 37.0M34.9 34.7L37.2 37.0M11.1 31.3L13.4 33.6M31.5 31.3L33.8 33.6M14.5 27.9L16.8 30.2M28.1 27.9L30.4 30.2M14.5 14.3L16.8 16.6M28.1 14.3L30.4 16.6M11.1 10.9L13.4 13.2M31.5 10.9L33.8 13.2M7.7 7.5L10.0 9.8M34.9 7.5L37.2 9.8M21.3 26.8L23.6 24.5M17.9 23.4L20.2 21.1M21.3 23.4L23.6 21.1M24.7 23.4L27.0 21.1M21.3 20.0L23.6 17.7M21.3 24.5L23.6 26.8M17.9 21.1L20.2 23.4M21.3 21.1L23.6 23.4M24.7 21.1L27.0 23.4M21.3 17.7L23.6 20.0" stroke="#3a0608" stroke-opacity=".55" stroke-width="1.07" transform="translate(0.24 0.41)" class="sh"/><path d="M21.3 43.8L23.6 41.5M21.3 30.2L23.6 27.9M17.9 26.8L20.2 24.5M24.7 26.8L27.0 24.5M0.9 23.4L3.2 21.1M14.5 23.4L16.8 21.1M28.1 23.4L30.4 21.1M41.7 23.4L44.0 21.1M17.9 20.0L20.2 17.7M24.7 20.0L27.0 17.7M21.3 16.6L23.6 14.3M21.3 3.0L23.6 0.7" stroke="#6E1218" stroke-width="1.02" class="u"/><path d="M21.3 41.5L23.6 43.8M21.3 27.9L23.6 30.2M17.9 24.5L20.2 26.8M24.7 24.5L27.0 26.8M0.9 21.1L3.2 23.4M14.5 21.1L16.8 23.4M28.1 21.1L30.4 23.4M41.7 21.1L44.0 23.4M17.9 17.7L20.2 20.0M24.7 17.7L27.0 20.0M21.3 14.3L23.6 16.6M21.3 0.7L23.6 3.0" stroke="#9A1F27" stroke-width="1.02" class="o"/><path d="M21.4 41.4L23.3 43.2M21.4 27.8L23.3 29.6M18.0 24.4L19.9 26.2M24.8 24.4L26.7 26.2M1.0 21.0L2.9 22.8M14.6 21.0L16.5 22.8M28.2 21.0L30.1 22.8M41.8 21.0L43.7 22.8M18.0 17.6L19.9 19.4M24.8 17.6L26.7 19.4M21.4 14.2L23.3 16.0M21.4 0.6L23.3 2.4" stroke="#E0656C" stroke-opacity=".75" stroke-width="0.33" class="o"/><path d="M17.9 40.4L20.2 38.1M21.3 40.4L23.6 38.1M24.7 40.4L27.0 38.1M17.9 37.0L20.2 34.7M21.3 37.0L23.6 34.7M24.7 37.0L27.0 34.7M21.3 33.6L23.6 31.3M4.3 26.8L6.6 24.5M7.7 26.8L10.0 24.5M34.9 26.8L37.2 24.5M38.3 26.8L40.6 24.5M4.3 23.4L6.6 21.1M7.7 23.4L10.0 21.1M11.1 23.4L13.4 21.1M31.5 23.4L33.8 21.1M34.9 23.4L37.2 21.1M38.3 23.4L40.6 21.1M4.3 20.0L6.6 17.7M7.7 20.0L10.0 17.7M34.9 20.0L37.2 17.7M38.3 20.0L40.6 17.7M21.3 13.2L23.6 10.9M17.9 9.8L20.2 7.5M21.3 9.8L23.6 7.5M24.7 9.8L27.0 7.5M17.9 6.4L20.2 4.1M21.3 6.4L23.6 4.1M24.7 6.4L27.0 4.1" stroke="#D8C39F" stroke-width="1.02" class="u"/><path d="M17.9 38.1L20.2 40.4M21.3 38.1L23.6 40.4M24.7 38.1L27.0 40.4M17.9 34.7L20.2 37.0M21.3 34.7L23.6 37.0M24.7 34.7L27.0 37.0M21.3 31.3L23.6 33.6M4.3 24.5L6.6 26.8M7.7 24.5L10.0 26.8M34.9 24.5L37.2 26.8M38.3 24.5L40.6 26.8M4.3 21.1L6.6 23.4M7.7 21.1L10.0 23.4M11.1 21.1L13.4 23.4M31.5 21.1L33.8 23.4M34.9 21.1L37.2 23.4M38.3 21.1L40.6 23.4M4.3 17.7L6.6 20.0M7.7 17.7L10.0 20.0M34.9 17.7L37.2 20.0M38.3 17.7L40.6 20.0M21.3 10.9L23.6 13.2M17.9 7.5L20.2 9.8M21.3 7.5L23.6 9.8M24.7 7.5L27.0 9.8M17.9 4.1L20.2 6.4M21.3 4.1L23.6 6.4M24.7 4.1L27.0 6.4" stroke="#FBEFD8" stroke-width="1.02" class="o"/><path d="M18.0 38.0L19.9 39.8M21.4 38.0L23.3 39.8M24.8 38.0L26.7 39.8M18.0 34.6L19.9 36.4M21.4 34.6L23.3 36.4M24.8 34.6L26.7 36.4M21.4 31.2L23.3 33.0M4.4 24.4L6.3 26.2M7.8 24.4L9.7 26.2M35.0 24.4L36.9 26.2M38.4 24.4L40.3 26.2M4.4 21.0L6.3 22.8M7.8 21.0L9.7 22.8M11.2 21.0L13.1 22.8M31.6 21.0L33.5 22.8M35.0 21.0L36.9 22.8M38.4 21.0L40.3 22.8M4.4 17.6L6.3 19.4M7.8 17.6L9.7 19.4M35.0 17.6L36.9 19.4M38.4 17.6L40.3 19.4M21.4 10.8L23.3 12.6M18.0 7.4L19.9 9.2M21.4 7.4L23.3 9.2M24.8 7.4L26.7 9.2M18.0 4.0L19.9 5.8M21.4 4.0L23.3 5.8M24.8 4.0L26.7 5.8" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="0.33" class="o"/><path d="M7.7 37.0L10.0 34.7M34.9 37.0L37.2 34.7M11.1 33.6L13.4 31.3M31.5 33.6L33.8 31.3M14.5 30.2L16.8 27.9M28.1 30.2L30.4 27.9M14.5 16.6L16.8 14.3M28.1 16.6L30.4 14.3M11.1 13.2L13.4 10.9M31.5 13.2L33.8 10.9M7.7 9.8L10.0 7.5M34.9 9.8L37.2 7.5" stroke="#2C7650" stroke-width="1.02" class="u"/><path d="M7.7 34.7L10.0 37.0M34.9 34.7L37.2 37.0M11.1 31.3L13.4 33.6M31.5 31.3L33.8 33.6M14.5 27.9L16.8 30.2M28.1 27.9L30.4 30.2M14.5 14.3L16.8 16.6M28.1 14.3L30.4 16.6M11.1 10.9L13.4 13.2M31.5 10.9L33.8 13.2M7.7 7.5L10.0 9.8M34.9 7.5L37.2 9.8" stroke="#46A271" stroke-width="1.02" class="o"/><path d="M7.8 34.6L9.7 36.4M35.0 34.6L36.9 36.4M11.2 31.2L13.1 33.0M31.6 31.2L33.5 33.0M14.6 27.8L16.5 29.6M28.2 27.8L30.1 29.6M14.6 14.2L16.5 16.0M28.2 14.2L30.1 16.0M11.2 10.8L13.1 12.6M31.6 10.8L33.5 12.6M7.8 7.4L9.7 9.2M35.0 7.4L36.9 9.2" stroke="#9EDDB8" stroke-opacity=".75" stroke-width="0.33" class="o"/><path d="M21.3 26.8L23.6 24.5M17.9 23.4L20.2 21.1M21.3 23.4L23.6 21.1M24.7 23.4L27.0 21.1M21.3 20.0L23.6 17.7" stroke="#C76A17" stroke-width="1.02" class="u"/><path d="M21.3 24.5L23.6 26.8M17.9 21.1L20.2 23.4M21.3 21.1L23.6 23.4M24.7 21.1L27.0 23.4M21.3 17.7L23.6 20.0" stroke="#F59A2E" stroke-width="1.02" class="o"/><path d="M21.4 24.4L23.3 26.2M18.0 21.0L19.9 22.8M21.4 21.0L23.3 22.8M24.8 21.0L26.7 22.8M21.4 17.6L23.3 19.4" stroke="#FFD08A" stroke-opacity=".75" stroke-width="0.33" class="o"/></svg>
+  <p class="shl">Vakratunda Mahakaya<br>Suryakoti Samaprabha |<br>Nirvighnam Kuru Me Deva<br>Sarvakaryeshu Sarvada ||</p>
+  <div class="rule"></div>
+  <h2 class="disp">Invitation</h2>
+  <div class="letter"><p>With the blessings of Lord Ganesha and our elders,</p>
+<p><b>Shri Sooryanarayana Bhat &amp; Smt. Rajeshwari</b><br>request the pleasure of your company at the engagement of their daughter</p>
+<p><b class="nm">Chi. Sou. Ankita Atikukke</b><br>with<br><b class="nm">Chi. Shreyas Joshi</b><br>son of Smt. Sampada &amp; Shri Suresh Joshi</p>
+<p>on <b>Friday, 25 December 2026</b>, at the auspicious muhurta of <b>11:00 AM</b>, at <b>Boliyanji</b>.</p>
+<p>Kindly come with your family and bless the couple.</p></div>
+  <div class="rule"></div>
+  <p class="sign">With best compliments<b>Shri Sooryanarayana Bhat &amp; Smt. Rajeshwari</b>and family</p>
+</div><button class="nx" data-to="muhurta">Next<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></section>
+<section id="muhurta" class="rv"><div class="inner">
+  <h2 class="disp">The muhurta</h2>
+  <p class="big">Friday, 25 December 2026<span>11:00 AM</span></p>
+  <p class="cdh">Time left</p>
+  <div class="cd" id="cd"><div><b>--</b><span>days</span></div><div><b>--</b><span>hours</span></div><div><b>--</b><span>minutes</span></div><div><b>--</b><span>seconds</span></div></div>
+  <dl class="pt"><dt>Samvatsara</dt><i></i><dd>Parabhava</dd><dt>Masa</dt><i></i><dd>Margashira</dd><dt>Paksha</dt><i></i><dd>Krishna</dd><dt>Tithi</dt><i></i><dd>Dwitiya</dd><dt>Day</dt><i></i><dd>Friday</dd></dl>
+  <button class="nx" data-to="venue">Next<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</div></section>
+<section id="venue" class="rv"><div class="inner">
+  <div style="--dl:.2s;--d:2s"><svg class="st kal sew" viewBox="0 0 69.7 80.1" width="70" height="80" aria-hidden="true"  fill="none" stroke-linecap="round"><path d="M22.2 77.4L25.7 73.9M27.4 77.4L30.9 73.9M32.6 77.4L36.1 73.9M37.8 77.4L41.3 73.9M43.0 77.4L46.5 73.9M17.0 72.2L20.5 68.7M22.2 72.2L25.7 68.7M27.4 72.2L30.9 68.7M32.6 72.2L36.1 68.7M37.8 72.2L41.3 68.7M43.0 72.2L46.5 68.7M48.2 72.2L51.7 68.7M11.8 67.0L15.3 63.5M17.0 67.0L20.5 63.5M22.2 67.0L25.7 63.5M27.4 67.0L30.9 63.5M32.6 67.0L36.1 63.5M37.8 67.0L41.3 63.5M43.0 67.0L46.5 63.5M48.2 67.0L51.7 63.5M53.4 67.0L56.9 63.5M6.6 61.8L10.1 58.3M11.8 61.8L15.3 58.3M17.0 61.8L20.5 58.3M22.2 61.8L25.7 58.3M27.4 61.8L30.9 58.3M32.6 61.8L36.1 58.3M37.8 61.8L41.3 58.3M43.0 61.8L46.5 58.3M48.2 61.8L51.7 58.3M53.4 61.8L56.9 58.3M58.6 61.8L62.1 58.3M6.6 56.6L10.1 53.1M11.8 56.6L15.3 53.1M53.4 56.6L56.9 53.1M58.6 56.6L62.1 53.1M6.6 51.4L10.1 47.9M11.8 51.4L15.3 47.9M17.0 51.4L20.5 47.9M22.2 51.4L25.7 47.9M27.4 51.4L30.9 47.9M32.6 51.4L36.1 47.9M37.8 51.4L41.3 47.9M43.0 51.4L46.5 47.9M48.2 51.4L51.7 47.9M53.4 51.4L56.9 47.9M58.6 51.4L62.1 47.9M11.8 46.2L15.3 42.7M17.0 46.2L20.5 42.7M22.2 46.2L25.7 42.7M27.4 46.2L30.9 42.7M32.6 46.2L36.1 42.7M37.8 46.2L41.3 42.7M43.0 46.2L46.5 42.7M48.2 46.2L51.7 42.7M53.4 46.2L56.9 42.7M17.0 41.0L20.5 37.5M22.2 41.0L25.7 37.5M27.4 41.0L30.9 37.5M32.6 41.0L36.1 37.5M37.8 41.0L41.3 37.5M43.0 41.0L46.5 37.5M48.2 41.0L51.7 37.5M22.2 35.8L25.7 32.3M27.4 35.8L30.9 32.3M32.6 35.8L36.1 32.3M37.8 35.8L41.3 32.3M43.0 35.8L46.5 32.3M22.2 73.9L25.7 77.4M27.4 73.9L30.9 77.4M32.6 73.9L36.1 77.4M37.8 73.9L41.3 77.4M43.0 73.9L46.5 77.4M17.0 68.7L20.5 72.2M22.2 68.7L25.7 72.2M27.4 68.7L30.9 72.2M32.6 68.7L36.1 72.2M37.8 68.7L41.3 72.2M43.0 68.7L46.5 72.2M48.2 68.7L51.7 72.2M11.8 63.5L15.3 67.0M17.0 63.5L20.5 67.0M22.2 63.5L25.7 67.0M27.4 63.5L30.9 67.0M32.6 63.5L36.1 67.0M37.8 63.5L41.3 67.0M43.0 63.5L46.5 67.0M48.2 63.5L51.7 67.0M53.4 63.5L56.9 67.0M6.6 58.3L10.1 61.8M11.8 58.3L15.3 61.8M17.0 58.3L20.5 61.8M22.2 58.3L25.7 61.8M27.4 58.3L30.9 61.8M32.6 58.3L36.1 61.8M37.8 58.3L41.3 61.8M43.0 58.3L46.5 61.8M48.2 58.3L51.7 61.8M53.4 58.3L56.9 61.8M58.6 58.3L62.1 61.8M6.6 53.1L10.1 56.6M11.8 53.1L15.3 56.6M53.4 53.1L56.9 56.6M58.6 53.1L62.1 56.6M6.6 47.9L10.1 51.4M11.8 47.9L15.3 51.4M17.0 47.9L20.5 51.4M22.2 47.9L25.7 51.4M27.4 47.9L30.9 51.4M32.6 47.9L36.1 51.4M37.8 47.9L41.3 51.4M43.0 47.9L46.5 51.4M48.2 47.9L51.7 51.4M53.4 47.9L56.9 51.4M58.6 47.9L62.1 51.4M11.8 42.7L15.3 46.2M17.0 42.7L20.5 46.2M22.2 42.7L25.7 46.2M27.4 42.7L30.9 46.2M32.6 42.7L36.1 46.2M37.8 42.7L41.3 46.2M43.0 42.7L46.5 46.2M48.2 42.7L51.7 46.2M53.4 42.7L56.9 46.2M17.0 37.5L20.5 41.0M22.2 37.5L25.7 41.0M27.4 37.5L30.9 41.0M32.6 37.5L36.1 41.0M37.8 37.5L41.3 41.0M43.0 37.5L46.5 41.0M48.2 37.5L51.7 41.0M22.2 32.3L25.7 35.8M27.4 32.3L30.9 35.8M32.6 32.3L36.1 35.8M37.8 32.3L41.3 35.8M43.0 32.3L46.5 35.8M17.0 56.6L20.5 53.1M22.2 56.6L25.7 53.1M27.4 56.6L30.9 53.1M32.6 56.6L36.1 53.1M37.8 56.6L41.3 53.1M43.0 56.6L46.5 53.1M48.2 56.6L51.7 53.1M17.0 53.1L20.5 56.6M22.2 53.1L25.7 56.6M27.4 53.1L30.9 56.6M32.6 53.1L36.1 56.6M37.8 53.1L41.3 56.6M43.0 53.1L46.5 56.6M48.2 53.1L51.7 56.6M17.0 30.6L20.5 27.1M22.2 30.6L25.7 27.1M27.4 30.6L30.9 27.1M32.6 30.6L36.1 27.1M37.8 30.6L41.3 27.1M43.0 30.6L46.5 27.1M48.2 30.6L51.7 27.1M11.8 25.4L15.3 21.9M53.4 25.4L56.9 21.9M6.6 20.2L10.1 16.7M58.6 20.2L62.1 16.7M17.0 27.1L20.5 30.6M22.2 27.1L25.7 30.6M27.4 27.1L30.9 30.6M32.6 27.1L36.1 30.6M37.8 27.1L41.3 30.6M43.0 27.1L46.5 30.6M48.2 27.1L51.7 30.6M11.8 21.9L15.3 25.4M53.4 21.9L56.9 25.4M6.6 16.7L10.1 20.2M58.6 16.7L62.1 20.2M22.2 25.4L25.7 21.9M27.4 25.4L30.9 21.9M32.6 25.4L36.1 21.9M37.8 25.4L41.3 21.9M43.0 25.4L46.5 21.9M22.2 20.2L25.7 16.7M27.4 20.2L30.9 16.7M32.6 20.2L36.1 16.7M37.8 20.2L41.3 16.7M43.0 20.2L46.5 16.7M22.2 15.0L25.7 11.5M27.4 15.0L30.9 11.5M32.6 15.0L36.1 11.5M37.8 15.0L41.3 11.5M43.0 15.0L46.5 11.5M27.4 9.8L30.9 6.3M32.6 9.8L36.1 6.3M37.8 9.8L41.3 6.3M32.6 4.6L36.1 1.1M22.2 21.9L25.7 25.4M27.4 21.9L30.9 25.4M32.6 21.9L36.1 25.4M37.8 21.9L41.3 25.4M43.0 21.9L46.5 25.4M22.2 16.7L25.7 20.2M27.4 16.7L30.9 20.2M32.6 16.7L36.1 20.2M37.8 16.7L41.3 20.2M43.0 16.7L46.5 20.2M22.2 11.5L25.7 15.0M27.4 11.5L30.9 15.0M32.6 11.5L36.1 15.0M37.8 11.5L41.3 15.0M43.0 11.5L46.5 15.0M27.4 6.3L30.9 9.8M32.6 6.3L36.1 9.8M37.8 6.3L41.3 9.8M32.6 1.1L36.1 4.6" stroke="#3a0608" stroke-opacity=".55" stroke-width="1.64" transform="translate(0.36 0.62)" class="sh" pathLength="1"/><path d="M22.2 77.4L25.7 73.9M27.4 77.4L30.9 73.9M32.6 77.4L36.1 73.9M37.8 77.4L41.3 73.9M43.0 77.4L46.5 73.9M17.0 72.2L20.5 68.7M22.2 72.2L25.7 68.7M27.4 72.2L30.9 68.7M32.6 72.2L36.1 68.7M37.8 72.2L41.3 68.7M43.0 72.2L46.5 68.7M48.2 72.2L51.7 68.7M11.8 67.0L15.3 63.5M17.0 67.0L20.5 63.5M22.2 67.0L25.7 63.5M27.4 67.0L30.9 63.5M32.6 67.0L36.1 63.5M37.8 67.0L41.3 63.5M43.0 67.0L46.5 63.5M48.2 67.0L51.7 63.5M53.4 67.0L56.9 63.5M6.6 61.8L10.1 58.3M11.8 61.8L15.3 58.3M17.0 61.8L20.5 58.3M22.2 61.8L25.7 58.3M27.4 61.8L30.9 58.3M32.6 61.8L36.1 58.3M37.8 61.8L41.3 58.3M43.0 61.8L46.5 58.3M48.2 61.8L51.7 58.3M53.4 61.8L56.9 58.3M58.6 61.8L62.1 58.3M6.6 56.6L10.1 53.1M11.8 56.6L15.3 53.1M53.4 56.6L56.9 53.1M58.6 56.6L62.1 53.1M6.6 51.4L10.1 47.9M11.8 51.4L15.3 47.9M17.0 51.4L20.5 47.9M22.2 51.4L25.7 47.9M27.4 51.4L30.9 47.9M32.6 51.4L36.1 47.9M37.8 51.4L41.3 47.9M43.0 51.4L46.5 47.9M48.2 51.4L51.7 47.9M53.4 51.4L56.9 47.9M58.6 51.4L62.1 47.9M11.8 46.2L15.3 42.7M17.0 46.2L20.5 42.7M22.2 46.2L25.7 42.7M27.4 46.2L30.9 42.7M32.6 46.2L36.1 42.7M37.8 46.2L41.3 42.7M43.0 46.2L46.5 42.7M48.2 46.2L51.7 42.7M53.4 46.2L56.9 42.7M17.0 41.0L20.5 37.5M22.2 41.0L25.7 37.5M27.4 41.0L30.9 37.5M32.6 41.0L36.1 37.5M37.8 41.0L41.3 37.5M43.0 41.0L46.5 37.5M48.2 41.0L51.7 37.5M22.2 35.8L25.7 32.3M27.4 35.8L30.9 32.3M32.6 35.8L36.1 32.3M37.8 35.8L41.3 32.3M43.0 35.8L46.5 32.3" stroke="#B98A2E" stroke-width="1.56" class="u" pathLength="1"/><path d="M22.2 73.9L25.7 77.4M27.4 73.9L30.9 77.4M32.6 73.9L36.1 77.4M37.8 73.9L41.3 77.4M43.0 73.9L46.5 77.4M17.0 68.7L20.5 72.2M22.2 68.7L25.7 72.2M27.4 68.7L30.9 72.2M32.6 68.7L36.1 72.2M37.8 68.7L41.3 72.2M43.0 68.7L46.5 72.2M48.2 68.7L51.7 72.2M11.8 63.5L15.3 67.0M17.0 63.5L20.5 67.0M22.2 63.5L25.7 67.0M27.4 63.5L30.9 67.0M32.6 63.5L36.1 67.0M37.8 63.5L41.3 67.0M43.0 63.5L46.5 67.0M48.2 63.5L51.7 67.0M53.4 63.5L56.9 67.0M6.6 58.3L10.1 61.8M11.8 58.3L15.3 61.8M17.0 58.3L20.5 61.8M22.2 58.3L25.7 61.8M27.4 58.3L30.9 61.8M32.6 58.3L36.1 61.8M37.8 58.3L41.3 61.8M43.0 58.3L46.5 61.8M48.2 58.3L51.7 61.8M53.4 58.3L56.9 61.8M58.6 58.3L62.1 61.8M6.6 53.1L10.1 56.6M11.8 53.1L15.3 56.6M53.4 53.1L56.9 56.6M58.6 53.1L62.1 56.6M6.6 47.9L10.1 51.4M11.8 47.9L15.3 51.4M17.0 47.9L20.5 51.4M22.2 47.9L25.7 51.4M27.4 47.9L30.9 51.4M32.6 47.9L36.1 51.4M37.8 47.9L41.3 51.4M43.0 47.9L46.5 51.4M48.2 47.9L51.7 51.4M53.4 47.9L56.9 51.4M58.6 47.9L62.1 51.4M11.8 42.7L15.3 46.2M17.0 42.7L20.5 46.2M22.2 42.7L25.7 46.2M27.4 42.7L30.9 46.2M32.6 42.7L36.1 46.2M37.8 42.7L41.3 46.2M43.0 42.7L46.5 46.2M48.2 42.7L51.7 46.2M53.4 42.7L56.9 46.2M17.0 37.5L20.5 41.0M22.2 37.5L25.7 41.0M27.4 37.5L30.9 41.0M32.6 37.5L36.1 41.0M37.8 37.5L41.3 41.0M43.0 37.5L46.5 41.0M48.2 37.5L51.7 41.0M22.2 32.3L25.7 35.8M27.4 32.3L30.9 35.8M32.6 32.3L36.1 35.8M37.8 32.3L41.3 35.8M43.0 32.3L46.5 35.8" stroke="#EBC05A" stroke-width="1.56" class="o" pathLength="1"/><path d="M22.4 73.7L25.2 76.5M27.6 73.7L30.4 76.5M32.8 73.7L35.6 76.5M38.0 73.7L40.8 76.5M43.2 73.7L46.0 76.5M17.2 68.5L20.0 71.3M22.4 68.5L25.2 71.3M27.6 68.5L30.4 71.3M32.8 68.5L35.6 71.3M38.0 68.5L40.8 71.3M43.2 68.5L46.0 71.3M48.4 68.5L51.2 71.3M12.0 63.3L14.8 66.1M17.2 63.3L20.0 66.1M22.4 63.3L25.2 66.1M27.6 63.3L30.4 66.1M32.8 63.3L35.6 66.1M38.0 63.3L40.8 66.1M43.2 63.3L46.0 66.1M48.4 63.3L51.2 66.1M53.6 63.3L56.4 66.1M6.8 58.1L9.6 60.9M12.0 58.1L14.8 60.9M17.2 58.1L20.0 60.9M22.4 58.1L25.2 60.9M27.6 58.1L30.4 60.9M32.8 58.1L35.6 60.9M38.0 58.1L40.8 60.9M43.2 58.1L46.0 60.9M48.4 58.1L51.2 60.9M53.6 58.1L56.4 60.9M58.8 58.1L61.6 60.9M6.8 52.9L9.6 55.7M12.0 52.9L14.8 55.7M53.6 52.9L56.4 55.7M58.8 52.9L61.6 55.7M6.8 47.7L9.6 50.5M12.0 47.7L14.8 50.5M17.2 47.7L20.0 50.5M22.4 47.7L25.2 50.5M27.6 47.7L30.4 50.5M32.8 47.7L35.6 50.5M38.0 47.7L40.8 50.5M43.2 47.7L46.0 50.5M48.4 47.7L51.2 50.5M53.6 47.7L56.4 50.5M58.8 47.7L61.6 50.5M12.0 42.5L14.8 45.3M17.2 42.5L20.0 45.3M22.4 42.5L25.2 45.3M27.6 42.5L30.4 45.3M32.8 42.5L35.6 45.3M38.0 42.5L40.8 45.3M43.2 42.5L46.0 45.3M48.4 42.5L51.2 45.3M53.6 42.5L56.4 45.3M17.2 37.3L20.0 40.1M22.4 37.3L25.2 40.1M27.6 37.3L30.4 40.1M32.8 37.3L35.6 40.1M38.0 37.3L40.8 40.1M43.2 37.3L46.0 40.1M48.4 37.3L51.2 40.1M22.4 32.1L25.2 34.9M27.6 32.1L30.4 34.9M32.8 32.1L35.6 34.9M38.0 32.1L40.8 34.9M43.2 32.1L46.0 34.9" stroke="#FFEBB0" stroke-opacity=".75" stroke-width="0.50" class="o" pathLength="1"/><path d="M17.0 56.6L20.5 53.1M22.2 56.6L25.7 53.1M27.4 56.6L30.9 53.1M32.6 56.6L36.1 53.1M37.8 56.6L41.3 53.1M43.0 56.6L46.5 53.1M48.2 56.6L51.7 53.1" stroke="#C76A17" stroke-width="1.56" class="u" pathLength="1"/><path d="M17.0 53.1L20.5 56.6M22.2 53.1L25.7 56.6M27.4 53.1L30.9 56.6M32.6 53.1L36.1 56.6M37.8 53.1L41.3 56.6M43.0 53.1L46.5 56.6M48.2 53.1L51.7 56.6" stroke="#F59A2E" stroke-width="1.56" class="o" pathLength="1"/><path d="M17.2 52.9L20.0 55.7M22.4 52.9L25.2 55.7M27.6 52.9L30.4 55.7M32.8 52.9L35.6 55.7M38.0 52.9L40.8 55.7M43.2 52.9L46.0 55.7M48.4 52.9L51.2 55.7" stroke="#FFD08A" stroke-opacity=".75" stroke-width="0.50" class="o" pathLength="1"/><path d="M17.0 30.6L20.5 27.1M22.2 30.6L25.7 27.1M27.4 30.6L30.9 27.1M32.6 30.6L36.1 27.1M37.8 30.6L41.3 27.1M43.0 30.6L46.5 27.1M48.2 30.6L51.7 27.1M11.8 25.4L15.3 21.9M53.4 25.4L56.9 21.9M6.6 20.2L10.1 16.7M58.6 20.2L62.1 16.7" stroke="#2C7650" stroke-width="1.56" class="u" pathLength="1"/><path d="M17.0 27.1L20.5 30.6M22.2 27.1L25.7 30.6M27.4 27.1L30.9 30.6M32.6 27.1L36.1 30.6M37.8 27.1L41.3 30.6M43.0 27.1L46.5 30.6M48.2 27.1L51.7 30.6M11.8 21.9L15.3 25.4M53.4 21.9L56.9 25.4M6.6 16.7L10.1 20.2M58.6 16.7L62.1 20.2" stroke="#46A271" stroke-width="1.56" class="o" pathLength="1"/><path d="M17.2 26.9L20.0 29.7M22.4 26.9L25.2 29.7M27.6 26.9L30.4 29.7M32.8 26.9L35.6 29.7M38.0 26.9L40.8 29.7M43.2 26.9L46.0 29.7M48.4 26.9L51.2 29.7M12.0 21.7L14.8 24.5M53.6 21.7L56.4 24.5M6.8 16.5L9.6 19.3M58.8 16.5L61.6 19.3" stroke="#9EDDB8" stroke-opacity=".75" stroke-width="0.50" class="o" pathLength="1"/><path d="M22.2 25.4L25.7 21.9M27.4 25.4L30.9 21.9M32.6 25.4L36.1 21.9M37.8 25.4L41.3 21.9M43.0 25.4L46.5 21.9M22.2 20.2L25.7 16.7M27.4 20.2L30.9 16.7M32.6 20.2L36.1 16.7M37.8 20.2L41.3 16.7M43.0 20.2L46.5 16.7M22.2 15.0L25.7 11.5M27.4 15.0L30.9 11.5M32.6 15.0L36.1 11.5M37.8 15.0L41.3 11.5M43.0 15.0L46.5 11.5M27.4 9.8L30.9 6.3M32.6 9.8L36.1 6.3M37.8 9.8L41.3 6.3M32.6 4.6L36.1 1.1" stroke="#D8C39F" stroke-width="1.56" class="u" pathLength="1"/><path d="M22.2 21.9L25.7 25.4M27.4 21.9L30.9 25.4M32.6 21.9L36.1 25.4M37.8 21.9L41.3 25.4M43.0 21.9L46.5 25.4M22.2 16.7L25.7 20.2M27.4 16.7L30.9 20.2M32.6 16.7L36.1 20.2M37.8 16.7L41.3 20.2M43.0 16.7L46.5 20.2M22.2 11.5L25.7 15.0M27.4 11.5L30.9 15.0M32.6 11.5L36.1 15.0M37.8 11.5L41.3 15.0M43.0 11.5L46.5 15.0M27.4 6.3L30.9 9.8M32.6 6.3L36.1 9.8M37.8 6.3L41.3 9.8M32.6 1.1L36.1 4.6" stroke="#FBEFD8" stroke-width="1.56" class="o" pathLength="1"/><path d="M22.4 21.7L25.2 24.5M27.6 21.7L30.4 24.5M32.8 21.7L35.6 24.5M38.0 21.7L40.8 24.5M43.2 21.7L46.0 24.5M22.4 16.5L25.2 19.3M27.6 16.5L30.4 19.3M32.8 16.5L35.6 19.3M38.0 16.5L40.8 19.3M43.2 16.5L46.0 19.3M22.4 11.3L25.2 14.1M27.6 11.3L30.4 14.1M32.8 11.3L35.6 14.1M38.0 11.3L40.8 14.1M43.2 11.3L46.0 14.1M27.6 6.1L30.4 8.9M32.8 6.1L35.6 8.9M38.0 6.1L40.8 8.9M32.8 0.9L35.6 3.7" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="0.50" class="o" pathLength="1"/></svg></div>
+  <h2 class="disp">The venue</h2>
+  <p class="vname disp">Boliyanji</p>
+  <p class="big" style="font-size:20px;font-weight:600">Friday, 25 December 2026<br>11:00 AM</p>
+  <a class="maps" href="https://maps.app.goo.gl/nxTwftGyFdi24qyPA" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg><span><b>Get directions</b><small>Opens Google Maps</small></span></a>
+  <button class="nx" data-to="end">Next<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</div></section>
+<section id="end" class="rv"><div class="inner">
+  <div style="--dl:.2s;--d:1.8s"><svg class="st lot sew" viewBox="0 0 53.6 53.6" width="54" height="54" aria-hidden="true"  fill="none" stroke-linecap="round"><path d="M25.0 51.6L27.8 48.8M25.0 35.6L27.8 32.8M21.0 31.6L23.8 28.8M29.0 31.6L31.8 28.8M1.0 27.6L3.8 24.8M17.0 27.6L19.8 24.8M33.0 27.6L35.8 24.8M49.0 27.6L51.8 24.8M21.0 23.6L23.8 20.8M29.0 23.6L31.8 20.8M25.0 19.6L27.8 16.8M25.0 3.6L27.8 0.8M25.0 48.8L27.8 51.6M25.0 32.8L27.8 35.6M21.0 28.8L23.8 31.6M29.0 28.8L31.8 31.6M1.0 24.8L3.8 27.6M17.0 24.8L19.8 27.6M33.0 24.8L35.8 27.6M49.0 24.8L51.8 27.6M21.0 20.8L23.8 23.6M29.0 20.8L31.8 23.6M25.0 16.8L27.8 19.6M25.0 0.8L27.8 3.6M21.0 47.6L23.8 44.8M25.0 47.6L27.8 44.8M29.0 47.6L31.8 44.8M21.0 43.6L23.8 40.8M25.0 43.6L27.8 40.8M29.0 43.6L31.8 40.8M25.0 39.6L27.8 36.8M5.0 31.6L7.8 28.8M9.0 31.6L11.8 28.8M41.0 31.6L43.8 28.8M45.0 31.6L47.8 28.8M5.0 27.6L7.8 24.8M9.0 27.6L11.8 24.8M13.0 27.6L15.8 24.8M37.0 27.6L39.8 24.8M41.0 27.6L43.8 24.8M45.0 27.6L47.8 24.8M5.0 23.6L7.8 20.8M9.0 23.6L11.8 20.8M41.0 23.6L43.8 20.8M45.0 23.6L47.8 20.8M25.0 15.6L27.8 12.8M21.0 11.6L23.8 8.8M25.0 11.6L27.8 8.8M29.0 11.6L31.8 8.8M21.0 7.6L23.8 4.8M25.0 7.6L27.8 4.8M29.0 7.6L31.8 4.8M21.0 44.8L23.8 47.6M25.0 44.8L27.8 47.6M29.0 44.8L31.8 47.6M21.0 40.8L23.8 43.6M25.0 40.8L27.8 43.6M29.0 40.8L31.8 43.6M25.0 36.8L27.8 39.6M5.0 28.8L7.8 31.6M9.0 28.8L11.8 31.6M41.0 28.8L43.8 31.6M45.0 28.8L47.8 31.6M5.0 24.8L7.8 27.6M9.0 24.8L11.8 27.6M13.0 24.8L15.8 27.6M37.0 24.8L39.8 27.6M41.0 24.8L43.8 27.6M45.0 24.8L47.8 27.6M5.0 20.8L7.8 23.6M9.0 20.8L11.8 23.6M41.0 20.8L43.8 23.6M45.0 20.8L47.8 23.6M25.0 12.8L27.8 15.6M21.0 8.8L23.8 11.6M25.0 8.8L27.8 11.6M29.0 8.8L31.8 11.6M21.0 4.8L23.8 7.6M25.0 4.8L27.8 7.6M29.0 4.8L31.8 7.6M9.0 43.6L11.8 40.8M41.0 43.6L43.8 40.8M13.0 39.6L15.8 36.8M37.0 39.6L39.8 36.8M17.0 35.6L19.8 32.8M33.0 35.6L35.8 32.8M17.0 19.6L19.8 16.8M33.0 19.6L35.8 16.8M13.0 15.6L15.8 12.8M37.0 15.6L39.8 12.8M9.0 11.6L11.8 8.8M41.0 11.6L43.8 8.8M9.0 40.8L11.8 43.6M41.0 40.8L43.8 43.6M13.0 36.8L15.8 39.6M37.0 36.8L39.8 39.6M17.0 32.8L19.8 35.6M33.0 32.8L35.8 35.6M17.0 16.8L19.8 19.6M33.0 16.8L35.8 19.6M13.0 12.8L15.8 15.6M37.0 12.8L39.8 15.6M9.0 8.8L11.8 11.6M41.0 8.8L43.8 11.6M25.0 31.6L27.8 28.8M21.0 27.6L23.8 24.8M25.0 27.6L27.8 24.8M29.0 27.6L31.8 24.8M25.0 23.6L27.8 20.8M25.0 28.8L27.8 31.6M21.0 24.8L23.8 27.6M25.0 24.8L27.8 27.6M29.0 24.8L31.8 27.6M25.0 20.8L27.8 23.6" stroke="#3a0608" stroke-opacity=".55" stroke-width="1.26" transform="translate(0.28 0.48)" class="sh" pathLength="1"/><path d="M25.0 51.6L27.8 48.8M25.0 35.6L27.8 32.8M21.0 31.6L23.8 28.8M29.0 31.6L31.8 28.8M1.0 27.6L3.8 24.8M17.0 27.6L19.8 24.8M33.0 27.6L35.8 24.8M49.0 27.6L51.8 24.8M21.0 23.6L23.8 20.8M29.0 23.6L31.8 20.8M25.0 19.6L27.8 16.8M25.0 3.6L27.8 0.8" stroke="#B98A2E" stroke-width="1.20" class="u" pathLength="1"/><path d="M25.0 48.8L27.8 51.6M25.0 32.8L27.8 35.6M21.0 28.8L23.8 31.6M29.0 28.8L31.8 31.6M1.0 24.8L3.8 27.6M17.0 24.8L19.8 27.6M33.0 24.8L35.8 27.6M49.0 24.8L51.8 27.6M21.0 20.8L23.8 23.6M29.0 20.8L31.8 23.6M25.0 16.8L27.8 19.6M25.0 0.8L27.8 3.6" stroke="#EBC05A" stroke-width="1.20" class="o" pathLength="1"/><path d="M25.2 48.7L27.4 50.9M25.2 32.7L27.4 34.9M21.2 28.7L23.4 30.9M29.2 28.7L31.4 30.9M1.2 24.7L3.4 26.9M17.2 24.7L19.4 26.9M33.2 24.7L35.4 26.9M49.2 24.7L51.4 26.9M21.2 20.7L23.4 22.9M29.2 20.7L31.4 22.9M25.2 16.7L27.4 18.9M25.2 0.7L27.4 2.9" stroke="#FFEBB0" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/><path d="M21.0 47.6L23.8 44.8M25.0 47.6L27.8 44.8M29.0 47.6L31.8 44.8M21.0 43.6L23.8 40.8M25.0 43.6L27.8 40.8M29.0 43.6L31.8 40.8M25.0 39.6L27.8 36.8M5.0 31.6L7.8 28.8M9.0 31.6L11.8 28.8M41.0 31.6L43.8 28.8M45.0 31.6L47.8 28.8M5.0 27.6L7.8 24.8M9.0 27.6L11.8 24.8M13.0 27.6L15.8 24.8M37.0 27.6L39.8 24.8M41.0 27.6L43.8 24.8M45.0 27.6L47.8 24.8M5.0 23.6L7.8 20.8M9.0 23.6L11.8 20.8M41.0 23.6L43.8 20.8M45.0 23.6L47.8 20.8M25.0 15.6L27.8 12.8M21.0 11.6L23.8 8.8M25.0 11.6L27.8 8.8M29.0 11.6L31.8 8.8M21.0 7.6L23.8 4.8M25.0 7.6L27.8 4.8M29.0 7.6L31.8 4.8" stroke="#D8C39F" stroke-width="1.20" class="u" pathLength="1"/><path d="M21.0 44.8L23.8 47.6M25.0 44.8L27.8 47.6M29.0 44.8L31.8 47.6M21.0 40.8L23.8 43.6M25.0 40.8L27.8 43.6M29.0 40.8L31.8 43.6M25.0 36.8L27.8 39.6M5.0 28.8L7.8 31.6M9.0 28.8L11.8 31.6M41.0 28.8L43.8 31.6M45.0 28.8L47.8 31.6M5.0 24.8L7.8 27.6M9.0 24.8L11.8 27.6M13.0 24.8L15.8 27.6M37.0 24.8L39.8 27.6M41.0 24.8L43.8 27.6M45.0 24.8L47.8 27.6M5.0 20.8L7.8 23.6M9.0 20.8L11.8 23.6M41.0 20.8L43.8 23.6M45.0 20.8L47.8 23.6M25.0 12.8L27.8 15.6M21.0 8.8L23.8 11.6M25.0 8.8L27.8 11.6M29.0 8.8L31.8 11.6M21.0 4.8L23.8 7.6M25.0 4.8L27.8 7.6M29.0 4.8L31.8 7.6" stroke="#FBEFD8" stroke-width="1.20" class="o" pathLength="1"/><path d="M21.2 44.7L23.4 46.9M25.2 44.7L27.4 46.9M29.2 44.7L31.4 46.9M21.2 40.7L23.4 42.9M25.2 40.7L27.4 42.9M29.2 40.7L31.4 42.9M25.2 36.7L27.4 38.9M5.2 28.7L7.4 30.9M9.2 28.7L11.4 30.9M41.2 28.7L43.4 30.9M45.2 28.7L47.4 30.9M5.2 24.7L7.4 26.9M9.2 24.7L11.4 26.9M13.2 24.7L15.4 26.9M37.2 24.7L39.4 26.9M41.2 24.7L43.4 26.9M45.2 24.7L47.4 26.9M5.2 20.7L7.4 22.9M9.2 20.7L11.4 22.9M41.2 20.7L43.4 22.9M45.2 20.7L47.4 22.9M25.2 12.7L27.4 14.9M21.2 8.7L23.4 10.9M25.2 8.7L27.4 10.9M29.2 8.7L31.4 10.9M21.2 4.7L23.4 6.9M25.2 4.7L27.4 6.9M29.2 4.7L31.4 6.9" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/><path d="M9.0 43.6L11.8 40.8M41.0 43.6L43.8 40.8M13.0 39.6L15.8 36.8M37.0 39.6L39.8 36.8M17.0 35.6L19.8 32.8M33.0 35.6L35.8 32.8M17.0 19.6L19.8 16.8M33.0 19.6L35.8 16.8M13.0 15.6L15.8 12.8M37.0 15.6L39.8 12.8M9.0 11.6L11.8 8.8M41.0 11.6L43.8 8.8" stroke="#2C7650" stroke-width="1.20" class="u" pathLength="1"/><path d="M9.0 40.8L11.8 43.6M41.0 40.8L43.8 43.6M13.0 36.8L15.8 39.6M37.0 36.8L39.8 39.6M17.0 32.8L19.8 35.6M33.0 32.8L35.8 35.6M17.0 16.8L19.8 19.6M33.0 16.8L35.8 19.6M13.0 12.8L15.8 15.6M37.0 12.8L39.8 15.6M9.0 8.8L11.8 11.6M41.0 8.8L43.8 11.6" stroke="#46A271" stroke-width="1.20" class="o" pathLength="1"/><path d="M9.2 40.7L11.4 42.9M41.2 40.7L43.4 42.9M13.2 36.7L15.4 38.9M37.2 36.7L39.4 38.9M17.2 32.7L19.4 34.9M33.2 32.7L35.4 34.9M17.2 16.7L19.4 18.9M33.2 16.7L35.4 18.9M13.2 12.7L15.4 14.9M37.2 12.7L39.4 14.9M9.2 8.7L11.4 10.9M41.2 8.7L43.4 10.9" stroke="#9EDDB8" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/><path d="M25.0 31.6L27.8 28.8M21.0 27.6L23.8 24.8M25.0 27.6L27.8 24.8M29.0 27.6L31.8 24.8M25.0 23.6L27.8 20.8" stroke="#C76A17" stroke-width="1.20" class="u" pathLength="1"/><path d="M25.0 28.8L27.8 31.6M21.0 24.8L23.8 27.6M25.0 24.8L27.8 27.6M29.0 24.8L31.8 27.6M25.0 20.8L27.8 23.6" stroke="#F59A2E" stroke-width="1.20" class="o" pathLength="1"/><path d="M25.2 28.7L27.4 30.9M21.2 24.7L23.4 26.9M25.2 24.7L27.4 26.9M29.2 24.7L31.4 26.9M25.2 20.7L27.4 22.9" stroke="#FFD08A" stroke-opacity=".75" stroke-width="0.38" class="o" pathLength="1"/></svg></div>
+  <p class="enda disp">Your presence is<br>our blessing</p>
+  <p class="endb">Please come with your family and bless the couple.</p>
+  <p class="from">With best compliments</p>
+  <p class="host">Shri Sooryanarayana Bhat &amp; Smt. Rajeshwari</p>
+  <p class="fam">The Atikukke and Joshi families</p>
+  </div><div><svg class="band" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="30" fill="#6d1116"/><rect y="1.2" width="600" height="1.8" fill="#E7B95A"/><rect y="3.6" width="600" height="3.6" fill="#2f7d55"/><rect y="7.8" width="600" height="14.4" fill="#FBEFD8"/><path d="M0.0 7.8L9.3 22.2L18.6 7.8ZM18.6 7.8L27.9 22.2L37.2 7.8ZM37.2 7.8L46.5 22.2L55.8 7.8ZM55.8 7.8L65.1 22.2L74.4 7.8ZM74.4 7.8L83.7 22.2L93.0 7.8ZM93.0 7.8L102.3 22.2L111.6 7.8ZM111.6 7.8L120.9 22.2L130.2 7.8ZM130.2 7.8L139.5 22.2L148.8 7.8ZM148.8 7.8L158.1 22.2L167.4 7.8ZM167.4 7.8L176.7 22.2L186.0 7.8ZM186.0 7.8L195.3 22.2L204.6 7.8ZM204.6 7.8L213.9 22.2L223.2 7.8ZM223.2 7.8L232.5 22.2L241.8 7.8ZM241.8 7.8L251.1 22.2L260.4 7.8ZM260.4 7.8L269.7 22.2L279.0 7.8ZM279.0 7.8L288.3 22.2L297.6 7.8ZM297.6 7.8L306.9 22.2L316.2 7.8ZM316.2 7.8L325.5 22.2L334.8 7.8ZM334.8 7.8L344.1 22.2L353.4 7.8ZM353.4 7.8L362.7 22.2L372.0 7.8ZM372.0 7.8L381.3 22.2L390.6 7.8ZM390.6 7.8L399.9 22.2L409.2 7.8ZM409.2 7.8L418.5 22.2L427.8 7.8ZM427.8 7.8L437.1 22.2L446.4 7.8ZM446.4 7.8L455.7 22.2L465.0 7.8ZM465.0 7.8L474.3 22.2L483.6 7.8ZM483.6 7.8L492.9 22.2L502.2 7.8ZM502.2 7.8L511.5 22.2L520.8 7.8ZM520.8 7.8L530.1 22.2L539.4 7.8ZM539.4 7.8L548.7 22.2L558.0 7.8ZM558.0 7.8L567.3 22.2L576.6 7.8ZM576.6 7.8L585.9 22.2L595.2 7.8ZM595.2 7.8L604.5 22.2L613.8 7.8ZM613.8 7.8L623.1 22.2L632.4 7.8Z" fill="#9a1f24"/><rect y="22.2" width="600" height="3.6" fill="#2f7d55"/><rect y="27.0" width="600" height="1.8" fill="#E7B95A"/></svg></div></section>
+</main>
+<button id="mus" type="button" aria-pressed="true">&#9835;<span class="vh">Music off</span></button>
+<audio id="au" src="../music.mp3" loop preload="auto"></audio>
+<canvas id="pc" aria-hidden="true"></canvas>
+<link data-art href="../art/">
+<script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const T3 = () => window.T3 || {cx:0, cy:0};
+const DPR = Math.min(devicePixelRatio || 1, 1.75);
+const TS = 1 / (window.__ts || 1);
+
+/* ---------- 1. Ganesha: depth-parallax living picture ---------- */
+(function hero(){
+  const host = document.getElementById('hbg'); if (!host) return;
+  const cv = document.createElement('canvas'); cv.id = 'h3d'; host.appendChild(cv);
+  let r; try { r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: false}); } catch(e){ cv.remove(); return; }
+  r.outputColorSpace = THREE.LinearSRGBColorSpace;
+  r.setPixelRatio(DPR);
+  const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const L = new THREE.TextureLoader();
+  const base = (document.querySelector('link[data-art]')||{}).href || '../art/';
+  const uni = {img:{value:null}, dep:{value:null}, off:{value:new THREE.Vector2()}, t:{value:0}};
+  const mat = new THREE.ShaderMaterial({uniforms: uni, transparent:true,
+    vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position,1.);}`,
+    fragmentShader:`uniform sampler2D img,dep;uniform vec2 off;uniform float t;varying vec2 v;
+      void main(){vec2 u=v; float d=0.;
+        for(int i=0;i<3;i++){d=texture2D(dep,u).r; u=v+off*(d-.35);}
+        vec2 uv=clamp(u,0.002,.998); vec3 c=texture2D(img,uv).rgb;
+        // candle-light flicker on the brass, stronger where it is near (bright)
+        float fl=.035*sin(t*7.3)+.02*sin(t*13.1+1.7);
+        c*=1.+fl*d;
+        gl_FragColor=vec4(c,1.);}`});
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), mat));
+  let ready = 0;
+  L.load(base+'g_ganesha.jpg', t=>{uni.img.value=t;ready++});
+  L.load(base+'g_ganesha_depth.jpg', t=>{uni.dep.value=t;ready++});
+  function size(){ const w=host.clientWidth, h=host.clientHeight; r.setSize(w,h,false); cv.style.width=w+'px'; cv.style.height=h+'px'; }
+  addEventListener('resize', size); size();
+  const t0 = performance.now();
+  (function loop(){ requestAnimationFrame(loop); if(ready<2) return;
+    const s=T3(); uni.off.value.set(-s.cy*0.0042, s.cx*0.0042); uni.t.value=(performance.now()-t0)/1000;
+    r.render(scene,cam); cv.classList.add('on'); })();
+})();
+
+/* ---------- 2. Real 3D falling marigold / rose / jasmine petals ---------- */
+(function petals(){
+  const cv = document.createElement('canvas'); cv.id='p3d'; document.body.appendChild(cv);
+  let r; try { r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch(e){ cv.remove(); return; }
+  r.setPixelRatio(DPR);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 100); cam.position.z = 10;
+  scene.add(new THREE.HemisphereLight(0xfff1d6, 0x5a0f14, 1.3));
+  const key = new THREE.PointLight(0xffc46b, 60, 40); key.position.set(2, 6, 8); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, .8); fill.position.set(-4,2,5); scene.add(fill);
+  // a cupped petal: plane bent along both axes
+  function petal(w,h,cup){ const g=new THREE.PlaneGeometry(w,h,6,8); const p=g.attributes.position;
+    for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i); const tip=1-Math.abs(y/(h/2));
+      p.setX(i, x*(0.35+0.65*Math.sqrt(Math.max(0,1-(y/(h/2)+.15)**2))));   // taper to a petal outline
+      p.setZ(i, cup*(x*x*5) + 0.12*Math.sin((y/h+.5)*3.1));}
+    const col=[]; for(let i=0;i<p.count;i++){const t=(p.getY(i)/h)+.5; const k=.62+.38*t; col.push(k,k,k);}
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+    g.computeVertexNormals(); return g; }
+  const kinds = [
+    {g:petal(.34,.5,.9),  c:0xF59A1E, n:70},   // marigold orange
+    {g:petal(.32,.46,.9), c:0xF7C21E, n:40},   // marigold yellow
+    {g:petal(.36,.42,.6), c:0xC8202F, n:26},   // rose
+    {g:petal(.16,.44,.4), c:0xFFF8EC, n:30},   // jasmine
+  ];
+  const all = [];
+  kinds.forEach(k=>{ const m=new THREE.InstancedMesh(k.g, new THREE.MeshStandardMaterial({color:k.c, vertexColors:true, roughness:.6, metalness:0, side:THREE.DoubleSide, emissive:k.c, emissiveIntensity:.12}), k.n);
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled=false; scene.add(m);
+    for(let i=0;i<k.n;i++) all.push({m, i, live:false}); });
+  const dummy = new THREE.Object3D(); let W=1,H=1, viewH=1, viewW=1;
+  function size(){ W=innerWidth; H=innerHeight; r.setSize(W,H,false); cv.style.width=W+'px'; cv.style.height=H+'px';
+    cam.aspect=W/H; cam.updateProjectionMatrix(); viewH=2*Math.tan(THREE.MathUtils.degToRad(25))*10; viewW=viewH*cam.aspect; }
+  addEventListener('resize', size); size();
+  function hideAll(){ all.forEach(p=>{ dummy.position.set(0,999,0); dummy.updateMatrix(); p.m.setMatrixAt(p.i,dummy.matrix); }); }
+  hideAll(); window.__p3=()=>({live:all.filter(p=>p.live).length, spawnUntil, now:performance.now(), W, H, viewW, viewH});
+  let spawnUntil=0, rate=0, acc=0;
+  window.startPetals = (n, secs) => { const now=performance.now(); spawnUntil = now + secs*1000*TS*0.6; rate = n/(secs*0.6); };
+  let last = performance.now();
+  (function loop(now){ requestAnimationFrame(loop);
+    const dt = Math.min(.05, (now-last)/1000); last = now;
+    if (now < spawnUntil) { acc += rate*dt; while(acc>=1){ acc--; const free=all.filter(q=>!q.live); if(!free.length) break; const p=free[Math.floor(Math.random()*free.length)];
+        Object.assign(p,{live:true, x:(Math.random()-.5)*viewW*1.1, y:viewH/2+.6+Math.random(), z:(Math.random()*4-3),
+          vy:-(.9+Math.random()*.8), sw:Math.random()*6.28, sws:.8+Math.random()*1.2, swa:.25+Math.random()*.35,
+          rx:Math.random()*6.28, ry:Math.random()*6.28, rz:Math.random()*6.28, vr:[(Math.random()-.5)*3,(Math.random()-.5)*3,(Math.random()-.5)*2], s:.42+Math.random()*.3}); } }
+    let any=false; const touched=new Set();
+    all.forEach(p=>{ if(!p.live) return; any=true; touched.add(p.m);
+      p.sw += p.sws*dt; p.y += p.vy*dt; p.x += Math.sin(p.sw)*p.swa*dt*2;
+      p.rx += p.vr[0]*dt; p.ry += p.vr[1]*dt; p.rz += p.vr[2]*dt;
+      if (p.y < -viewH/2-1) { p.live=false; dummy.position.set(0,999,0); dummy.scale.set(1,1,1); }
+      else { dummy.position.set(p.x,p.y,p.z); dummy.rotation.set(p.rx,p.ry,p.rz); dummy.scale.setScalar(p.s); }
+      dummy.updateMatrix(); p.m.setMatrixAt(p.i, dummy.matrix); });
+    touched.forEach(m=>m.instanceMatrix.needsUpdate=true);
+    if (any || now < spawnUntil) r.render(scene, cam); else r.clear();
+  })(last);
+})();
+</script>
+<script>
+// falling flowers: pre-rendered sprites (marigold petals, rose petals, jasmine, small marigolds)
+const cv=document.getElementById('pc'),cx=cv.getContext('2d');let ps=[],raf=0,queue=0,running=false;
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function petalPath(g,L,W,ruffle){g.beginPath();g.moveTo(0,L*.5);
+  g.bezierCurveTo(W*.9,L*.3,W*.75,-L*.25,W*.42,-L*.46);
+  if(ruffle){g.quadraticCurveTo(W*.22,-L*.56,W*.1,-L*.47);g.quadraticCurveTo(0,-L*.58,-W*.1,-L*.47);g.quadraticCurveTo(-W*.22,-L*.56,-W*.42,-L*.46)}
+  else{g.quadraticCurveTo(0,-L*.62,-W*.42,-L*.46)}
+  g.bezierCurveTo(-W*.75,-L*.25,-W*.9,L*.3,0,L*.5);g.closePath()}
+function sprite(kind,hue){const S=64,c=mk(S*DPR,S*DPR),g=c.getContext('2d');g.scale(DPR,DPR);g.translate(S/2,S/2);
+  g.shadowColor='rgba(90,40,0,.28)';g.shadowBlur=4;g.shadowOffsetY=2;
+  if(kind==='mp'){ // marigold petal
+    const L=34,W=22;const gr=g.createLinearGradient(0,L*.5,0,-L*.5);
+    const C=hue?['#c2410c','#f97316','#fdba74']:['#d97706','#f59e0b','#fde68a'];
+    gr.addColorStop(0,C[0]);gr.addColorStop(.55,C[1]);gr.addColorStop(1,C[2]);
+    petalPath(g,L,W,true);g.fillStyle=gr;g.fill();g.shadowColor='transparent';
+    g.strokeStyle='rgba(150,60,0,.35)';g.lineWidth=.8;g.beginPath();g.moveTo(0,L*.45);g.quadraticCurveTo(1.5,0,0,-L*.38);g.stroke();
+    g.beginPath();g.moveTo(-1,L*.3);g.quadraticCurveTo(-5,0,-6,-L*.3);g.moveTo(1,L*.3);g.quadraticCurveTo(5,0,6,-L*.3);g.strokeStyle='rgba(150,60,0,.18)';g.stroke();
+    const hl=g.createRadialGradient(-4,-6,1,-4,-6,12);hl.addColorStop(0,'rgba(255,255,230,.45)');hl.addColorStop(1,'rgba(255,255,230,0)');petalPath(g,L,W,true);g.fillStyle=hl;g.fill();
+  }else if(kind==='rp'){ // rose petal
+    const gr=g.createRadialGradient(0,8,2,0,0,22);gr.addColorStop(0,'#9d0b28');gr.addColorStop(.6,'#c9184a');gr.addColorStop(1,'#ff8fab');
+    g.beginPath();g.moveTo(0,16);g.bezierCurveTo(20,8,22,-14,8,-17);g.quadraticCurveTo(0,-12,-8,-17);g.bezierCurveTo(-22,-14,-20,8,0,16);g.closePath();g.fillStyle=gr;g.fill();g.shadowColor='transparent';
+    const hl=g.createLinearGradient(-10,-14,8,10);hl.addColorStop(0,'rgba(255,220,230,.5)');hl.addColorStop(.5,'rgba(255,220,230,0)');g.fillStyle=hl;g.fill();
+  }else if(kind==='js'){ // jasmine flower
+    for(let k=0;k<5;k++){g.save();g.rotate(k*Math.PI*2/5);const gr=g.createLinearGradient(0,0,0,-17);gr.addColorStop(0,'#f3ecd2');gr.addColorStop(1,'#ffffff');
+      g.beginPath();g.moveTo(0,0);g.bezierCurveTo(7,-5,6,-15,0,-18);g.bezierCurveTo(-6,-15,-7,-5,0,0);g.fillStyle=gr;g.fill();g.strokeStyle='rgba(170,150,100,.35)';g.lineWidth=.6;g.stroke();g.restore()}
+    g.shadowColor='transparent';g.beginPath();g.arc(0,0,3,0,7);g.fillStyle='#f6d365';g.fill();
+  }else{ // small whole marigold head
+    const cols=hue?['#ea580c','#fb923c','#fdba74','#ffedd5']:['#d97706','#fbbf24','#fde68a','#fef3c7'];
+    for(let ring=0;ring<4;ring++){const r=20-ring*4.6,n=14-ring*2;g.shadowBlur=ring?1:4;
+      for(let k=0;k<n;k++){g.save();g.rotate(k*Math.PI*2/n+ring*.4);g.translate(0,-r*.55);
+        g.beginPath();g.ellipse(0,0,r*.36,r*.5,0,0,7);g.fillStyle=cols[ring];g.fill();g.strokeStyle='rgba(150,60,0,.25)';g.lineWidth=.5;g.stroke();g.restore()}}
+    g.shadowColor='transparent';g.beginPath();g.arc(0,0,3.5,0,7);g.fillStyle='#9a3412';g.fill();
+  }
+  return c}
+const SP={mp0:sprite('mp',0),mp1:sprite('mp',1),rp:sprite('rp'),js:sprite('js'),mf0:sprite('mf',0),mf1:sprite('mf',1)};
+const BAG=['mp0','mp1','mp0','mp1','mp0','mp1','rp','rp','js','mf0','mf1'];
+function size(){cv.width=innerWidth*DPR;cv.height=innerHeight*DPR}
+const ro=new ResizeObserver(size);ro.observe(document.documentElement);size();
+function spawn(){const z=.55+Math.random()*.75;const key=BAG[Math.floor(Math.random()*BAG.length)];
+  ps.push({k:key,x:Math.random()*innerWidth,y:-40,z,v:(62+Math.random()*40)*z,a:Math.random()*6.3,r:(Math.random()-.5)*1.6,w:(18+Math.random()*40)*z,p:Math.random()*6.3,f:Math.random()*6.3,fs:1.2+Math.random()*1.6,s:(key.startsWith('mf')||key==='js'?.62:.72)*z})}
+function startPetals(k,overSec){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;queue+=k;const rate=k/(overSec||4);
+  if(running){ps.rate=Math.max(ps.rate||0,rate);return}running=true;ps.rate=rate;let last=null,acc=0;
+  const step=now=>{if(last===null)last=now;const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(queue>0){acc+=dt*ps.rate;while(acc>=1&&queue>0){spawn();queue--;acc--}}
+    cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+    ps=Object.assign(ps.filter(p=>p.y<innerHeight+50),{rate:ps.rate});
+    ps.sort((a,b)=>a.z-b.z);
+    for(const p of ps){p.y+=p.v*dt;p.p+=dt*1.1;p.f+=dt*p.fs;p.a+=p.r*dt+Math.sin(p.p)*.01;
+      const x=p.x+Math.sin(p.p)*p.w,flip=Math.cos(p.f),img=SP[p.k],s=p.s;
+      cx.setTransform(DPR*s,0,0,DPR*s,x*DPR,p.y*DPR);cx.rotate(p.a);cx.scale(Math.max(.12,Math.abs(flip)),1);
+      cx.globalAlpha=Math.min(1,.55+.45*p.z)*(flip<0?.86:1);
+      cx.drawImage(img,-32,-32,64,64)}
+    cx.globalAlpha=1;
+    if(ps.length||queue>0)raf=requestAnimationFrame(step);else{running=false;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height)}};
+  raf=requestAnimationFrame(step)}
+
+const gate=document.getElementById('gate'),au=document.getElementById('au'),mus=document.getElementById('mus');
+function setMus(on){mus.setAttribute('aria-pressed',on);mus.querySelector('span').textContent=on?"Music off":"Music on"}
+function playMus(){au.volume=.75;const p=au.play();if(p)p.then(()=>setMus(true)).catch(()=>setMus(false))}
+mus.onclick=()=>{if(au.paused){playMus()}else{au.pause();setMus(false)}};
+function openGate(){if(gate.classList.contains('open'))return;gate.classList.add('open');document.body.classList.remove('locked');document.body.classList.add('opened');
+  playMus();const T=1/(window.__ts||1);
+  setTimeout(()=>document.getElementById('hero').classList.add('go'),900*T);
+  setTimeout(()=>startPetals(60,8),1500*T);
+  setTimeout(()=>gate.classList.add('gone'),2300*T);}
+window.__open=openGate;
+const tl=document.getElementById('tilt'),hb=document.getElementById('hbg');const T3=window.T3={tx:0,ty:0,cx:0,cy:0,last:0};
+addEventListener('pointermove',e=>{T3.tx=(e.clientY/innerHeight-.5)*-10;T3.ty=(e.clientX/innerWidth-.5)*12;T3.last=performance.now()});
+addEventListener('deviceorientation',e=>{if(e.beta==null)return;T3.tx=Math.max(-9,Math.min(9,(e.beta-50)*-.3));T3.ty=Math.max(-10,Math.min(10,e.gamma*.4));T3.last=performance.now()});
+(function loop(t){const idle=t-T3.last>2500;const ax=idle?Math.sin(t/2300)*4:T3.tx,ay=idle?Math.cos(t/2900)*6:T3.ty;
+  T3.cx+=(ax-T3.cx)*.07;T3.cy+=(ay-T3.cy)*.07;if(tl)tl.style.transform=`rotateX(${T3.cx.toFixed(2)}deg) rotateY(${T3.cy.toFixed(2)}deg)`;if(hb)hb.style.transform=`translate(${(-T3.cy*1.1).toFixed(1)}px,${(T3.cx*1.1+scrollY*.18).toFixed(1)}px) scale(1.06)`;requestAnimationFrame(loop)})(0);
+document.getElementById('openBtn').addEventListener('click',()=>{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{})});
+document.getElementById('openBtn').onclick=openGate;
+document.querySelectorAll('.nx').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth'}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');
+  if(e.target.id==='end')setTimeout(()=>startPetals(50,7),400/(window.__ts||1));io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('.rv').forEach(s=>io.observe(s));
+const T0=Date.parse('2026-12-25T11:00:00+05:30'),cd=document.querySelectorAll('#cd b'),TS=window.__ts||1,D0=Date.now(),P0=performance.now();
+const now=()=>TS===1?Date.now():D0+(performance.now()-P0)*TS;
+function tick(){let s=Math.max(0,Math.floor((T0-now())/1000));
+  if(s===0){document.getElementById('cd').outerHTML='<p class="big">Today is the day!</p>';return}
+  const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>cd[i].textContent=String(x).padStart(2,'0'));setTimeout(tick,250/TS)}
+tick();
+</script>
+</body></html>
