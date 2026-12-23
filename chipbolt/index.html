@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChipBolt</title>
+<meta name="description" content="A QR sticker that opens your machine in 3D, shows the part number and sends the spare-part order to your WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChipBolt: spare parts by QR, 3D videos, websites, PCB and chip work">
+<meta property="og:description" content="A QR sticker that opens your machine in 3D, shows the part number and sends the spare-part order to your WhatsApp.">
+<meta property="og:url" content="https://8sourabh8.github.io/chipbolt/">
+<meta property="og:image" content="https://8sourabh8.github.io/chipbolt/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23ffc400'/%3E%3Cpath stroke='%2314171c' stroke-width='3.2' stroke-linecap='round' d='M13 5v30M20 5v30M27 5v30M5 13h30M5 20h30M5 27h30'/%3E%3Crect x='8' y='8' width='24' height='24' rx='4' fill='%2314171c'/%3E%3Cpath fill='%23ffc400' d='M20 10.500l8.230 4.750v9.500L20 29.500l-8.230-4.750v-9.500z'/%3E%3Ccircle cx='20' cy='20' r='4.300' fill='%23d1251c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--yellow:#ffc400;--ink:#14171c;--blue:#1a4fc4;--red:#d1251c;--bg:light-dark(#fff,#17191d);--text:light-dark(#14171c,#f2f3f5);--soft:light-dark(#50565f,#b3b8c0);--line:light-dark(#d6d9de,#3a3e45);--link:light-dark(#1a4fc4,#8fb0ff);--price:light-dark(#d1251c,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:26px}p{margin:0;max-width:62ch}a{color:var(--link)}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.wrap{max-width:1200px;margin:auto}
+button,.btn{font:600 17px/1 Barlow,system-ui,sans-serif;min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--yellow);color:var(--ink);padding:0 max(5vw,16px) 26px}
+.hero a{color:inherit}
+nav{display:flex;align-items:center;gap:8px 22px;padding:16px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 27px/1 "Saira Condensed","Arial Narrow",sans-serif;margin-right:auto;text-decoration:none}
+nav a:not(.logo){font-weight:600;text-decoration:none;padding:10px 0}nav a:not(.logo):hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 28px;grid-template-rows:auto auto}
+#stage{grid-column:2;grid-row:1/3}.top>div:first-child{align-self:end}
+.top h1{font-size:clamp(36px,4.6vw,56px)}
+.top p{font-size:19px;margin:16px 0 22px;max-width:34ch}.top .ctl p{font-size:17px;margin:0}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.speed{display:flex;align-items:center;gap:12px;margin:18px 0;font-weight:600}
+.speed input{accent-color:var(--blue);width:170px;height:28px}
+#part{min-height:3.2em;max-width:34ch}#demo{background:var(--ink);color:#fff;margin-top:6px}
+#stage{position:relative;height:clamp(330px,50vw,600px)}
+#stage canvas{display:block;position:absolute;inset:0;cursor:grab}#stage canvas:active{cursor:grabbing}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tag{position:absolute;left:0;top:0;background:#fff;color:var(--ink);font-weight:600;font-size:15px;line-height:1;padding:7px 10px;border-radius:4px;box-shadow:0 2px 8px #0003;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
+.note{font-size:14px;max-width:none}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#stage{grid-column:1;grid-row:auto;height:88vw;max-height:460px;margin-inline:-10px}.top p{margin:10px 0 0;max-width:none}nav a:not(.logo){font-size:16px;padding:4px 0 8px}nav{padding-top:12px;gap:2px 20px}.logo{flex:0 0 100%}#part{min-height:3.2em}}
+</style>
+<header class="hero"><div class="wrap">
+<nav aria-label="Main">
+<a class="logo" href="#top"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path stroke="#14171c" stroke-width="3.200" stroke-linecap="round" d="M13 4v32M20 4v32M27 4v32M4 13h32M4 20h32M4 27h32"/><rect x="8" y="8" width="24" height="24" rx="4" fill="#14171c"/><path fill="#ffc400" d="M20 10.500l8.230 4.750v9.500L20 29.500l-8.230-4.750v-9.500z"/><circle cx="20" cy="20" r="4.300" fill="#d1251c"/></svg>ChipBolt</a>
+<a href="#scan">ChipBolt QR</a><a href="#prices">Prices</a><a href="#work">How we work</a><a href="../buglab/">Bug Lab</a><a href="#contact">Contact</a>
+</nav>
+<div class="top" id="top">
+<div>
+<h1>One sticker on your machine that sells its spare parts</h1>
+<p>Your customer scans it, sees the machine in 3D, taps the worn part and orders it on your WhatsApp.</p>
+</div>
+<div id="stage" role="img" aria-label="A 3D gear pump that can be turned, opened and cut"><img id="still" src="pump.png" alt=""></div>
+<div class="ctl">
+<div class="modes" role="group" aria-label="Pump view"><button id="m-closed" aria-pressed="true">Closed</button><button id="m-open" aria-pressed="false">Open it</button><button id="m-cut" aria-pressed="false">Cut it</button></div>
+<label class="speed" for="speed">Speed <input id="speed" type="range" min="0" max="2.5" step="0.1" value="1"></label>
+<p id="part" aria-live="polite">Tap a part to see what it does.</p>
+<a class="btn" id="demo" href="qr/">See what your customer sees</a>
+</div>
+</div>
+<p class="note">The pump is our own sample, not a client’s product.</p>
+</div></header>
+
+<style>
+.head{display:grid;gap:12px;margin-bottom:30px}
+.groups{display:grid;gap:34px}
+.group{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 28px;border-top:3px solid var(--text);padding-top:16px}
+.group>div:first-child p{color:var(--soft);margin-top:6px}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.item:first-child{padding-top:2px}
+.item input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}
+.item b{font-weight:600;font-size:19px;display:block;line-height:1.3}.item small{font-size:16px;color:var(--soft);display:block}
+.cost{text-align:right;white-space:nowrap}.cost b{color:var(--price);font:700 24px/1.15 "Saira Condensed","Arial Narrow",sans-serif}.cost small{font-size:14px}
+.sum{margin-top:34px;background:var(--yellow);color:var(--ink);border-radius:8px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center}
+.sum output{display:block;font:700 clamp(36px,5vw,52px)/1 "Saira Condensed","Arial Narrow",sans-serif}
+.sum p{font-size:16px}.sum .acts{display:flex;gap:10px;flex-wrap:wrap}.sum .btn,.sum button{border-color:var(--ink)}#mail{background:var(--ink);color:#fff}
+@media(max-width:760px){.group{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:28px minmax(0,1fr)}.cost{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}}
+</style>
+<main>
+<style>
+#scan .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px clamp(28px,6vw,80px);align-items:center}
+.phone{border:10px solid var(--ink);border-radius:34px;width:100%;height:auto;display:block;background:var(--ink)}
+#scan ol{list-style:none;margin:24px 0 0;padding:0}#scan li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}#scan li>b{font:700 34px/1 "Saira Condensed","Arial Narrow",sans-serif;color:var(--price)}#scan li p{color:var(--soft)}
+@media(max-width:760px){#scan .wrap{grid-template-columns:minmax(0,1fr)}.phone{max-width:260px;margin:auto}}
+</style>
+<section class="band" id="scan"><div class="wrap"><img class="phone" src="phone.jpg" alt="Phone screen: the shaft seal is red in the 3D pump, with part number GP-07 and an Order on WhatsApp button" width="560" height="1212"><div><h2>ChipBolt QR: the machine explains itself</h2><ol>
+<li><b>1</b><div><h3>Scan</h3><p>No app to install. The sticker opens your machine in 3D on any phone.</p></div></li>
+<li><b>2</b><div><h3>Tap</h3><p>The worn part turns red and shows your own part number, so nobody orders the wrong one.</p></div></li>
+<li><b>3</b><div><h3>Order</h3><p>The order is already written. It goes to your WhatsApp, not to a copy-part seller.</p></div></li>
+<li><b>4</b><div><h3>Repair</h3><p>Your service steps play on the 3D model, so you get fewer phone calls.</p></div></li></ol></div></div></section>
+
+<section class="band" id="prices"><div class="wrap">
+<div class="head"><h2>Pick what you need</h2><p>Our first three clients pay the red price. After that, the normal price applies. Take three or more one-time jobs together and the total is 10% less.</p></div>
+<div class="groups" id="groups"></div>
+<div class="sum"><div><output id="total" for="groups">₹0</output><p id="detail"></p></div><div class="acts"><a class="btn" id="mail" href="mailto:joshisourabh1000@gmail.com">Email this list</a><button id="copy" type="button">Copy as message</button></div></div>
+</div></section>
+
+<style>
+.film{background:var(--blue);color:#fff}.film .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 36px;align-items:center}
+.film video{width:100%;aspect-ratio:16/9;border-radius:8px;background:#0d1c44;display:block}.film p{margin-top:14px;font-size:18px}
+@media(max-width:860px){.film .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band film"><div class="wrap"><div><h2>The same pump as a 25-second video</h2><p>Use it on your website, on WhatsApp or on the TV at your exhibition stall. The voice is AI-made, and we can use your own voice instead.</p></div>
+<video controls playsinline preload="metadata" poster="video-poster.jpg" src="gear-pump.mp4"></video></div></section>
+
+<style>
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 30px}
+.steps li{border-top:3px solid var(--text);padding-top:14px}.steps p{margin-top:6px;color:var(--soft)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 40px;margin-top:clamp(40px,6vw,72px)}.who p+p{margin-top:12px}
+</style>
+<style>
+.why{background:var(--yellow);color:var(--ink)}.why .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 30px;margin-top:28px}.why h3{border-top:3px solid var(--ink);padding-top:14px}.why .cols p{margin-top:6px}.why .lead{font-size:19px;margin-top:14px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 40px;margin-top:26px}.proof b{font:700 clamp(44px,6vw,68px)/1 "Saira Condensed","Arial Narrow",sans-serif;display:block}
+</style>
+<section class="band why"><div class="wrap"><h2>“Can’t we make this ourselves with AI?”</h2><p class="lead">You can make a nice picture. We use AI tools too, and they keep our price low. But a tool can’t do the parts below.</p><div class="cols">
+<div><h3>Measure the real part</h3><p>We measure and photograph it, or work from your drawing. Factory visits in Belagavi are by appointment.</p></div>
+<div><h3>Get the motion right</h3><p>An engineer checks that gears mesh, oil flows the right way and part numbers match your list.</p></div>
+<div><h3>Make it work on the shop floor</h3><p>We test the sticker, the scan and the WhatsApp order on real phones before you print 500 of them.</p></div>
+<div><h3>Join machine, board and chip</h3><p>The same person does the 3D model, the PCB, the test panel and the Verilog. You explain your machine once.</p></div></div></div></section>
+
+<section class="band"><div class="wrap"><h2>Proof for our chip work</h2><p style="margin-top:12px">We designed a dual-clock FIFO and a random test for it. Then we planted eight bugs on purpose, to see if the test would find them.</p><div class="proof"><div><b>200 of 200</b>random tests passed on the correct design</div><div><b>8 of 8</b>planted bugs were caught</div><div><b>1,86,967</b>words read back and checked in simulation</div></div></div></section>
+
+<section class="band" id="work"><div class="wrap"><h2>How we work</h2>
+<ol class="steps">
+<li><h3>You show us the machine</h3><p>Send a CAD file (STEP), or a drawing with sizes and a few photos. We keep your files private.</p></li>
+<li><h3>We send a written price</h3><p>You see the full price before we start. Work begins after 50% is paid.</p></li>
+<li><h3>You check the first version</h3><p>It comes within 7 working days for a video or one ChipBolt QR. Your engineer checks the motion and the part numbers.</p></li>
+<li><h3>You get the final files</h3><p>Two rounds of changes are included. The other 50% is due before the final files.</p></li>
+</ol>
+<div class="who"><div><h3>Who does the work</h3></div><div><p>Sourabh Joshi, an electronics engineer. He has a B.E. from KLS Gogte Institute of Technology, Belagavi, and is an M.Tech student at NITK Surathkal.</p><p>We are a new studio, so there are no client reviews to show yet. The pump, the QR demo and the chip test are our own samples, so you can judge the work yourself. We don’t do college assignments for submission.</p></div></div>
+</div></section>
+
+<style>
+footer{background:var(--yellow);color:var(--ink)}footer .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 40px;align-items:end}
+footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}footer p{font-size:19px;margin-top:12px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</main>
+<footer class="band" id="contact"><div class="wrap"><div><h2>Which spare part do your customers order wrong most often?</h2><p>Tell us the machine and the part. We reply with what the sticker would show and what it would cost.</p></div><div><p>Email <a href="mailto:joshisourabh1000@gmail.com">joshisourabh1000@gmail.com</a></p><p class="note">ChipBolt, Belagavi and Surathkal, Karnataka</p></div></div></footer>
+
+<script>
+{
+const G=[
+['ChipBolt QR','Our main product. Hosting is free for the first year, then ₹1,500 a year.',[
+['q1','ChipBolt QR, one product','3D model, part numbers, WhatsApp order, service steps and the sticker design',7500,12000],
+['q2','Each extra similar product','For example, the next size of the same pump',4000,6500]]],
+['Show it','For customers who can’t see inside.',[
+['v0','One 3D picture','Your product on a clean background. The cheapest way to test us',999,2000],
+['v1','Short 3D loop','15 to 20 seconds without voice, for a stall TV or your website',3500,6000],
+['v2','3D video with voice','30 to 40 seconds, cut open, with part names',7500,12000]]],
+['Sell it','For enquiries from new places.',[
+['w1','Website','Up to 5 pages, made for phones. Domain is paid at cost',7500,12000],
+['w2','PDF catalogue','Up to 8 pages, ready to print or send on WhatsApp',3500,6000],
+['w3','Monthly posts','8 posts and 1 short video for Instagram, LinkedIn or WhatsApp',5000,8000,'month']]],
+['Build it','For the electronics around your machine.',[
+['e1','PCB design','Up to 2 layers from your circuit, with files ready for the factory',5000,9000,'from'],
+['e2','LabVIEW test panel','Read sensors, show values and save test results',0,0,'ask'],
+['e3','Small software tool','For example, test readings into a finished PDF or Excel report',4000,7000,'from']]],
+['Chip work','For electronics companies and start-ups. <a href="../buglab/">Try our Bug Lab</a> to see how we test.',[
+['r1','RTL block','One Verilog block such as UART, SPI, PWM or FIFO, with a basic test',4000,8000,'from'],
+['d1','Verification (DV)','Random tests, checks, coverage and a bug report for your block',6000,12000,'from']]]];
+const all=G.flatMap(g=>g[2]),rs=n=>'₹'+n.toLocaleString('en-IN'),$=i=>document.getElementById(i),start=['q1','v2','w2'];
+const cost=([,,,a,b,k])=>k==='ask'?'<b>Ask us</b><small>after seeing the machine</small>':`<b>${k==='from'?'from ':''}${rs(a)}${k==='month'?' a month':''}</b><small>later ${rs(b)}</small>`;
+$('groups').innerHTML=G.map(([t,d,l])=>`<div class="group"><div><h3>${t}</h3><p>${d}</p></div><div>${l.map(i=>`<label class="item" for="c-${i[0]}"><input type="checkbox" id="c-${i[0]}"${start.includes(i[0])?' checked':''}><span><b>${i[1]}</b><small>${i[2]}</small></span><span class="cost">${cost(i)}</span></label>`).join('')}</div></div>`).join('');
+let msg='';
+const add=()=>{const on=all.filter(i=>$('c-'+i[0]).checked),once=on.filter(i=>i[5]!=='month'&&i[5]!=='ask'),raw=once.reduce((s,i)=>s+i[3],0),off=once.length>2?Math.round(raw*.1):0,mon=on.filter(i=>i[5]==='month').reduce((s,i)=>s+i[3],0),ask=on.filter(i=>i[5]==='ask'),fr=once.some(i=>i[5]==='from');
+$('total').textContent=on.length?[raw||(!mon&&!ask.length)?(fr?'from ':'')+rs(raw-off):'',mon?rs(mon)+' a month':'',!raw&&!mon&&ask.length?'Price after a look':''].filter(Boolean).join(' + '):'₹0';
+$('detail').textContent=!on.length?'Tick a service to see the price.':[`${on.length} ${on.length>1?'services':'service'}, first-client price`,off?`10% off saves ${rs(off)}`:once.length===2?'one more one-time job gives 10% off':'',ask.length&&(raw||mon)?'LabVIEW panel priced after seeing the machine':''].filter(Boolean).join('. ')+'.';
+msg=on.length?`Hello ChipBolt,\n\nWe are interested in:\n${on.map(i=>'- '+i[1]).join('\n')}\nPrice shown on the website: ${$('total').textContent}\n\nOur product: \nOur company: `:'Hello ChipBolt,\n\nOur product: \nOur company: ';
+$('mail').href='mailto:joshisourabh1000@gmail.com?subject='+encodeURIComponent('Enquiry for our machine')+'&body='+encodeURIComponent(msg);};
+$('groups').addEventListener('input',add);add();
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(msg);b.textContent='Copied'}catch{b.textContent='Copy did not work'}setTimeout(()=>b.textContent='Copy as message',2200)});
+}
+</script>
+<script type="module">
+const $=i=>document.getElementById(i),stage=$('stage'),names={cover:'Cover. Closes the front and holds the shaft seal.',seal:'Shaft seal. Stops oil leaking along the shaft.',bolts:'Bolts. Hold the cover tight against the oil pressure.',drive:'Driving gear. The motor turns this one.',driven:'Driven gear. The driving gear turns it the other way.',housing:'Housing. Fits close around the teeth, so oil can’t slip back.',shaft:'Drive shaft. Connects the pump to the motor.',inlet:'Inlet. Oil is pulled in here, where the teeth separate.',outlet:'Outlet. Oil is pushed out here, where the teeth meet.'},
+help={closed:'Tap a part to see what it does.',open:'Two gears do all the work. Tap a part to see its name.',cut:'Oil sits between the teeth and goes around the outside, not through the middle.'};
+try{
+const {startPump}=await import('./pump.js');
+const pump=startPump(stage,{onPart:p=>$('part').textContent=p?names[p]:help[pump.state.mode]});
+$('still').remove();
+const tags={};for(const m in pump.labels)tags[m]=pump.labels[m].map(([t,...p])=>{const e=document.createElement('span');e.className='tag';e.textContent=t;stage.append(e);return[e,p]});
+pump.after=()=>{for(const m in tags){const on=pump.state.mode===m&&(m==='open'?pump.state.open:pump.state.cut)>.85;for(const[e,p]of tags[m]){e.style.opacity=on?1:0;if(on){const[x,y]=pump.project(...p),w=e.offsetWidth;e.style.transform=`translate(${Math.max(4,Math.min(stage.clientWidth-w-4,x-w/2))}px,${Math.max(2,y-34)}px)`}}}};
+for(const m of['closed','open','cut'])$('m-'+m).addEventListener('click',()=>{pump.set(m);for(const o of['closed','open','cut'])$('m-'+o).setAttribute('aria-pressed',o===m);$('part').textContent=help[m]});
+$('speed').addEventListener('input',e=>pump.speed(+e.target.value));if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('speed').value=0;
+window.pump=pump;
+}catch(e){console.error(e);$('part').textContent='The live 3D model could not start on this device. The video below shows the same pump.'}
+</script>
+</body>
+</html>

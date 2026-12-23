@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChipBolt QR demo</title>
+<meta name="description" content="Tap a part in the 3D pump, see its number and order it on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChipBolt QR demo: gear pump">
+<meta property="og:description" content="Tap a part in the 3D pump, see its number and order it on WhatsApp.">
+<meta property="og:url" content="https://8sourabh8.github.io/chipbolt/qr/">
+<meta property="og:image" content="https://8sourabh8.github.io/chipbolt/qr/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23ffc400'/%3E%3Cpath stroke='%2314171c' stroke-width='3.2' stroke-linecap='round' d='M13 5v30M20 5v30M27 5v30M5 13h30M5 20h30M5 27h30'/%3E%3Crect x='8' y='8' width='24' height='24' rx='4' fill='%2314171c'/%3E%3Cpath fill='%23ffc400' d='M20 10.500l8.230 4.750v9.500L20 29.500l-8.230-4.750v-9.500z'/%3E%3Ccircle cx='20' cy='20' r='4.300' fill='%23d1251c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--yellow:#ffc400;--ink:#14171c;--blue:#1a4fc4;--red:#d1251c;--bg:light-dark(#fff,#17191d);--text:light-dark(#14171c,#f2f3f5);--soft:light-dark(#50565f,#b3b8c0);--line:light-dark(#d6d9de,#3a3e45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}p{margin:0}
+button,.btn{font:600 16px/1 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;color:inherit;background:none;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-rows:auto auto 1fr;min-height:100%}
+.top{background:var(--yellow);color:var(--ink);padding:12px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end}
+.top h1{font-size:30px}.top p{font-size:15px}.top .by{text-align:right;font-weight:600}
+#stage{position:relative;height:clamp(250px,40vh,420px);background:var(--yellow);color:var(--ink);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0;cursor:grab}#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#name{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:600;padding:8px 12px;border-radius:6px;box-shadow:0 2px 8px #0003;max-width:calc(100% - 24px)}
+#name.bad{background:var(--red);color:#fff}
+.panel{padding:0 16px 96px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:3px solid var(--text);margin:0 -16px 6px;padding:0 16px;background:var(--bg);position:sticky;top:0;z-index:2}
+.tabs button{min-height:52px;font-size:18px;border-radius:0}.tabs [aria-selected=true]{background:var(--text);color:var(--bg)}
+.note{color:var(--soft);font-size:15px;padding:12px 0}
+@media(min-width:860px){.app{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;height:100%}.top{grid-column:1/3;padding-bottom:12px}#stage{height:auto}.panel{overflow:auto}}
+</style>
+<div class="app">
+<header class="top"><div><h1>Gear pump, sample</h1><p>Machine number DEMO-001</p></div><p class="by">Your company<br>name here</p></header>
+<div id="stage" role="img" aria-label="3D gear pump. The chosen part turns red."><img id="still" src="pump.png" alt=""><div id="name" aria-live="polite">Tap a part on the pump</div></div>
+<main class="panel">
+<div class="tabs" role="tablist" aria-label="Machine help"><button role="tab" id="t-parts" aria-selected="true" aria-controls="parts">Parts</button><button role="tab" id="t-service" aria-selected="false" aria-controls="service">Service</button><button role="tab" id="t-live" aria-selected="false" aria-controls="live">Live</button></div>
+
+<style>
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.part .pick{text-align:left;padding:12px 8px;font-weight:400;line-height:1.35;display:block}.pick b{font-size:18px;font-weight:600;display:block}.pick span{color:var(--soft);font-size:15px}
+.part.on{background:light-dark(#ffe9e7,#4a1d1a)}
+.qty{display:flex;align-items:center;gap:2px}.qty button{width:44px;font-size:24px;border:2px solid var(--line)}.qty output{width:34px;text-align:center;font-weight:600;font-size:18px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:3}
+#bar a{background:var(--yellow);color:var(--ink);padding:0 18px;display:inline-flex;align-items:center}
+</style>
+<section id="parts" role="tabpanel" aria-labelledby="t-parts"><div id="list"></div><p class="note">These part numbers are samples. On your machine we use your own numbers, and the order goes to your WhatsApp.</p></section>
+
+<style>
+#steps{list-style:none;margin:0;padding:0}#steps button{width:100%;text-align:left;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:0;font-weight:400;font-size:17px;line-height:1.4;align-items:start}
+#steps i{font:700 26px/1 "Saira Condensed","Arial Narrow",sans-serif;text-align:center}#steps [aria-current=step]{background:light-dark(#fff1c2,#4a3c08);font-weight:600}
+#service h2{font-size:26px;padding:16px 0 8px}
+</style>
+<section id="service" role="tabpanel" aria-labelledby="t-service" hidden><h2>Change the shaft seal</h2><ol id="steps"></ol><p class="note">Sample steps. On your machine we write your own steps, and your engineer approves them.</p></section>
+
+<style>
+.meters{display:grid;gap:18px;padding:18px 0}.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}.meter b{font:700 34px/1 "Saira Condensed","Arial Narrow",sans-serif}
+.rail{grid-column:1/3;height:14px;border-radius:7px;background:var(--line);position:relative}.rail i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--blue)}.meter.bad .rail i{background:var(--red)}.meter.bad b{color:light-dark(#c21b13,#ff8a80)}.rail u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--text)}
+#live label{display:grid;gap:6px;font-weight:600}#live input{width:100%;height:30px;accent-color:var(--blue)}#hot{border:2px solid var(--text);padding:0 18px;margin-top:14px}
+</style>
+<section id="live" role="tabpanel" aria-labelledby="t-live" hidden><div class="meters" id="meters"></div><label for="rpm">Pump speed<input id="rpm" type="range" min="0" max="1800" step="50" value="1200"></label><button id="hot" aria-pressed="false">Pretend the oil is too hot</button><p class="note">Demo values, not from a real machine. On a real machine they come from a small sensor box. That box is our next product and is not on sale yet.</p></section>
+</main>
+</div>
+<div id="bar"><span id="count"></span><a class="btn" id="send" href="https://wa.me/">Order on WhatsApp</a></div>
+
+<script type="module">
+const $=i=>document.getElementById(i),P=[['seal','Shaft seal','GP-07','Stops oil leaking along the shaft'],['bolts','Cover bolt, M10','GP-06','Six needed'],['drive','Driving gear with shaft','GP-03','Turned by the motor'],['driven','Driven gear','GP-04','Turned by the driving gear'],['cover','Front cover','GP-02','Holds the shaft seal'],['housing','Housing','GP-01','Fits close around the teeth'],['inlet','Inlet pipe','GP-08','Oil comes in here'],['outlet','Outlet pipe','GP-09','Oil goes out here']];
+const T=[['Stop the motor, switch off the power and release the oil pressure.','closed',null],['Take out the six cover bolts.','open','bolts'],['Pull the cover straight off.','open','cover'],['Press out the old seal. Fit the new one with a little oil on its lip.','open','seal'],['Put the cover back. Tighten the bolts crosswise, to the torque in the manual.','closed','bolts']];
+const M=[['rpm','Speed','rpm',1800,1500],['bar','Pressure','bar',250,210],['temp','Oil temperature','°C',110,80]];
+const n=Object.fromEntries(P.map(p=>[p[0],0]));let pump=null,tab='parts',hot=false,temp=52;
+const say=(t,bad)=>{$('name').textContent=t;$('name').classList.toggle('bad',!!bad)};
+const view=(m,part)=>{pump?.set(m);pump?.highlight(part)};
+const pick=(k,m='open')=>{const p=P.find(x=>x[0]===k)||(k==='shaft'?P[2]:null);document.querySelectorAll('.part').forEach(e=>e.classList.toggle('on',!!p&&e.dataset.k===p[0]));if(!p){view(m,null);say('Tap a part on the pump');return}view(m,k);say(`${p[1]}, ${p[2]}`)};
+$('list').innerHTML=P.map(([k,a,b,c])=>`<div class="part" data-k="${k}"><button class="pick" data-p="${k}"><b>${a}</b><span>${b}. ${c}</span></button><div class="qty"><button data-m="${k}" aria-label="One less ${a}">−</button><output id="q-${k}">0</output><button data-a="${k}" aria-label="One more ${a}">+</button></div></div>`).join('');
+const order=()=>{const on=P.filter(p=>n[p[0]]),c=on.reduce((s,p)=>s+n[p[0]],0);for(const p of P)$('q-'+p[0]).textContent=n[p[0]];$('count').textContent=c?`${c} ${c>1?'parts':'part'} chosen`:'Add a part to order';$('send').href='https://wa.me/?text='+encodeURIComponent(`Spare part order\nMachine: Gear pump, DEMO-001\n${on.map(p=>`${n[p[0]]} x ${p[1]} (${p[2]})`).join('\n')}\nPlease send price and delivery time.`);$('send').style.visibility=c?'visible':'hidden'};
+$('list').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.p)pick(d.p);if(d.a){n[d.a]++;pick(d.a)}if(d.m)n[d.m]=Math.max(0,n[d.m]-1);order()});
+$('steps').innerHTML=T.map((t,i)=>`<li><button data-s="${i}"><i>${i+1}</i><span>${t[0]}</span></button></li>`).join('');
+const step=i=>{document.querySelectorAll('#steps button').forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));view(T[i][1],T[i][2]);say(`Step ${i+1} of ${T.length}`)};
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)step(+b.dataset.s)});
+$('meters').innerHTML=M.map(([k,a,u,mx,l])=>`<div class="meter" id="m-${k}"><span>${a}, limit ${l.toLocaleString('en-IN')} ${u}</span><b></b><div class="rail"><i></i><u style="left:${l/mx*100}%"></u></div></div>`).join('');
+const meters=()=>{const r=+$('rpm').value,v={rpm:r,bar:Math.round(r/1500*175),temp:Math.round(temp)};let bad='';for(const[k,a,u,mx,l]of M){const e=$('m-'+k),b=v[k]>l;e.classList.toggle('bad',b);e.querySelector('b').textContent=v[k].toLocaleString('en-IN')+' '+u;e.querySelector('i').style.width=Math.min(100,v[k]/mx*100)+'%';if(b)bad=`${a} is over the limit`}pump?.speed(r/700);if(tab==='live')say(bad||'All values are normal',bad)};
+$('rpm').addEventListener('input',meters);$('hot').addEventListener('click',()=>{hot=!hot;$('hot').setAttribute('aria-pressed',hot);$('hot').textContent=hot?'Back to normal':'Pretend the oil is too hot'});
+setInterval(()=>{const g=hot?94:42+$('rpm').value/1800*22;temp+=(g-temp)*.12;if(tab==='live')meters()},250);
+const show=t=>{tab=t;for(const x of['parts','service','live']){$(x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',x===t)}$('bar').hidden=t!=='parts';$('bar').style.display=t==='parts'?'':'none';if(t==='parts')pick('seal');if(t==='service'){pump?.speed(0);step(0)}else pump?.speed(1);if(t==='live'){view('cut',null);meters()}};
+for(const x of['parts','service','live'])$('t-'+x).addEventListener('click',()=>{show(x);try{history.replaceState(null,'','#'+x)}catch{}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['parts','service','live'].includes(h)&&h!==tab)show(h)});
+order();
+try{const{startPump}=await import('./pump.js');pump=startPump($('stage'),{onPart:p=>{if(tab==='parts')pick(p)}});$('still').remove();window.pump=pump}catch(e){console.error(e);say('The 3D model could not start on this device')}
+show(['parts','service','live'].includes(location.hash.slice(1))?location.hash.slice(1):'parts');
+</script>
+</body>
+</html>

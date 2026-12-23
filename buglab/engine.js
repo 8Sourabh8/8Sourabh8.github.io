@@ -1,5 +1,5 @@
 // Marks a test bench: it must pass the good design, then it is run against every planted bug.
-export const WAVE = `module purja_wave; initial begin $dumplimit(3000000); $dumpfile("w.vcd"); $dumpvars(1, tb); end endmodule\n`;
+export const WAVE = `module cb_wave; initial begin $dumplimit(3000000); $dumpfile("w.vcd"); $dumpvars(1, tb); end endmodule\n`;
 export const unpack = s => { const b = atob(s), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i) ^ (91 + i * 7 & 255); return new TextDecoder().decode(o); };
 export class Sim {
   constructor(base, n = Math.min(2, Math.max(1, (navigator.hardwareConcurrency || 2) - 1))) { this.base = base; this.q = []; this.id = 0; this.mods = null; this.size = n; this.ready = this.start().then(async w => { this.free = [w]; for (let i = 1; i < n; i++) this.free.push(await this.start()); this.pump(); }); }
@@ -15,7 +15,7 @@ export class Sim {
     }
   }
 }
-const job = (dut, tb) => ({ files: [['design.sv', dut], ['tb.sv', tb], ['wave.sv', WAVE]], tops: ['tb', 'purja_wave'], wave: true });
+const job = (dut, tb) => ({ files: [['design.sv', dut], ['tb.sv', tb], ['wave.sv', WAVE]], tops: ['tb', 'cb_wave'], wave: true });
 export const sameWave = (a, b) => a.vars.length === b.vars.length && a.vars.every((v, i) => { const u = b.vars[i]; return v.c.length === u.c.length && v.c.every((c, j) => c[0] === u.c[j][0] && c[1] === u.c[j][1]); });
 export async function grade(sim, lab, tb, onBug = () => {}) {
   const clean = await sim.run(job(unpack(lab.good), tb));
