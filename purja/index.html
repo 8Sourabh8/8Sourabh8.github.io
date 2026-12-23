@@ -55,7 +55,7 @@ nav a:not(.logo){font-weight:600;text-decoration:none;padding:10px 0}nav a:not(.
 <header class="hero"><div class="wrap">
 <nav aria-label="Main">
 <a class="logo" href="#top"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="#14171c" d="M17 1h6l1 5 4 1.700 4-3 4.300 4.300-3 4L35 17l5 1v5l-5 1-1.700 4 3 4-4.300 4.300-4-3L24 35l-1 5h-6l-1-5-4-1.700-4 3L3.700 32l3-4L5 24l-5-1v-5l5-1 1.700-4-3-4L8 4.700l4 3L16 6z"/><path fill="#d1251c" d="M20 20V8a12 12 0 0 1 12 12z"/><path fill="#ffc400" d="M20 20h12a12 12 0 1 1-12-12z"/><circle cx="20" cy="20" r="4.500" fill="#14171c"/></svg>Purja Studio</a>
-<a href="#scan">Purja QR</a><a href="#prices">Prices</a><a href="#work">How we work</a><a href="#contact">Contact</a>
+<a href="#scan">Purja QR</a><a href="#prices">Prices</a><a href="#work">How we work</a><a href="../buglab/">Bug Lab</a><a href="#contact">Contact</a>
 </nav>
 <div class="top" id="top">
 <div>
@@ -168,7 +168,7 @@ const G=[
 ['e1','PCB design','Up to 2 layers from your circuit, with files ready for the factory',5000,9000,'from'],
 ['e2','LabVIEW test panel','Read sensors, show values and save test results',0,0,'ask'],
 ['e3','Small software tool','For example, test readings into a finished PDF or Excel report',4000,7000,'from']]],
-['Chip work','For electronics companies and start-ups.',[
+['Chip work','For electronics companies and start-ups. <a href="../buglab/">Try our Bug Lab</a> to see how we test.',[
 ['r1','RTL block','One Verilog block such as UART, SPI, PWM or FIFO, with a basic test',4000,8000,'from'],
 ['d1','Verification (DV)','Random tests, checks, coverage and a bug report for your block',6000,12000,'from']]]];
 const all=G.flatMap(g=>g[2]),rs=n=>'₹'+n.toLocaleString('en-IN'),$=i=>document.getElementById(i),start=['q1','v2','w2'];

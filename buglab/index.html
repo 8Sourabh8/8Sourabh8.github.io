@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purja Bug Lab: find the planted bugs with your own test bench</title>
+<meta name="description" content="Practise design verification in your browser. Write a SystemVerilog test bench, run it on real chips with planted bugs and see which ones escape. Free, nothing to install.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website"><meta property="og:title" content="This chip has bugs in it. Can your test find them?">
+<meta property="og:description" content="Write a SystemVerilog test bench in your browser and catch the planted bugs. Free, nothing to install.">
+<meta property="og:url" content="https://8sourabh8.github.io/buglab/"><meta property="og:image" content="https://8sourabh8.github.io/buglab/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230d5e42'/%3E%3Cg fill='none' stroke='%23e6c67c' stroke-width='3'%3E%3Cpath d='M12 14H5M12 21H5M12 28H5M28 14h7M28 21h7M28 28h7'/%3E%3C/g%3E%3Crect x='11' y='9' width='18' height='25' rx='7' fill='%23d1251c'/%3E%3Cpath d='M20 10v23' stroke='%2314171c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+header.top h1{font-size:clamp(32px,4.4vw,54px);padding-top:10px}header.top p{font-size:19px;max-width:none;padding:8px 0 20px}
+.pick{display:flex;gap:4px;padding-top:18px;overflow-x:auto;scrollbar-width:none}
+.pick button{flex:none;border:0;border-radius:6px 6px 0 0;min-height:58px;padding:8px 18px;flex-direction:column;align-items:flex-start;gap:3px;color:var(--soft)}
+.pick button b{font:700 21px/1 "Saira Condensed","Arial Narrow",sans-serif;color:var(--text)}.pick button small{font-weight:500;font-size:14px}
+.pick button[aria-pressed=true]{background:var(--board);color:#fff}.pick button[aria-pressed=true] b{color:#fff}
+.tray{background:var(--board);color:#fff;padding:18px;border-radius:0 8px 8px 8px}
+.tray h2{font-size:28px}.trayhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;flex-wrap:wrap;margin-bottom:8px}
+.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 8px;list-style:none;margin:0;padding:0}
+.slots button{width:100%;border:2px solid transparent;min-height:0;padding:6px 2px 8px;flex-direction:column;gap:4px;font-size:15px;font-weight:500}
+.slots button[aria-pressed=true]{border-color:#fff}.slots button:focus-visible,.pick button:focus-visible{outline-color:var(--yellow);outline-offset:-3px}
+.slots svg{width:100%;max-width:104px;display:block}.slots .run svg{opacity:.45}
+.slots .seen svg{background:radial-gradient(closest-side,#ffc40099 45%,transparent)}
+.beetle{transform-origin:50px 46px;animation:drop .38s cubic-bezier(.3,1.5,.6,1) backwards}@keyframes drop{from{transform:translateY(-34px) scale(1.25);opacity:0}}
+.about{min-height:92px;margin-top:12px;border-top:1px solid #ffffff55;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:start}
+.about b{font-size:19px;font-weight:600;display:block}.about .btns{display:flex;gap:8px;flex-wrap:wrap}.about p{max-width:70ch}
+.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;margin-top:26px}
+.spec h2{font-size:28px;margin-bottom:10px}.spec ul{margin:12px 0 18px;padding-left:20px}.spec li{margin-bottom:7px}
+.spec table{width:100%;border-collapse:collapse;font-size:15.500px}.spec td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}.spec td:nth-child(2){color:var(--soft);white-space:nowrap}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.tools h2{font-size:28px;margin-right:auto}
+.ed{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);background:var(--code);border:1px solid var(--line);border-radius:6px;height:470px;overflow:hidden;font-size:14.500px;line-height:21px}
+.ed .no{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;padding:12px 8px 12px 0;text-align:right;color:var(--soft);overflow:hidden;white-space:pre;user-select:none}
+.ed .in{position:relative}.ed pre,.ed textarea{position:absolute;inset:0;margin:0;padding:12px 12px 12px 4px;border:0;font-size:inherit;line-height:inherit;white-space:pre;tab-size:2;overflow:auto;width:100%;height:100%}
+.ed pre{pointer-events:none;overflow:hidden}.ed textarea{background:transparent;color:transparent;caret-color:var(--text);resize:none;outline:0}.ed:focus-within{outline:3px solid var(--blue)}
+.ed textarea::selection{background:#1a4fc455}
+.k{color:light-dark(#1a4fc4,#8fb0ff);font-weight:600}.c{color:light-dark(#5a6a5f,#9fb3a6)}.s{color:light-dark(#a11a12,#ffa49c)}.n{color:light-dark(#0d5e42,#7ed3b2)}.y{color:light-dark(#7a4a00,#ffd257)}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.500px;margin:14px 0 0;max-height:230px;overflow:auto}.msg:empty{display:none}
+#wave{margin-top:26px}#wave[hidden]{display:none}#wave canvas{width:100%;display:block;margin:10px 0 4px;cursor:crosshair;touch-action:pan-y}#wave input{width:100%;accent-color:var(--blue);height:28px}
+.wbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wv{font-size:16px;margin-left:6px;flex:1 1 260px}
+.offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 48px;border-top:3px solid var(--text);padding-top:22px;margin-top:54px}
+.offer:first-child{margin-top:0}.offer ul{margin:0;padding-left:20px}.offer li{margin-bottom:9px;max-width:62ch}.offer .btn{margin-top:18px}
+.price{margin-top:12px;font-size:16px}.price b{display:block;font:700 34px/1.1 "Saira Condensed","Arial Narrow",sans-serif;color:var(--price)}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.offer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.tray{padding:14px 12px;margin-inline:-6px}.tray h2{font-size:25px}.pick{margin-inline:-6px}.pick button{padding-inline:13px}.tools h2{flex:0 0 100%}.ed{height:400px;grid-template-columns:36px minmax(0,1fr);font-size:16px;line-height:23px}header.top p{font-size:17px;padding-bottom:16px}}
+</style>
+</head>
+<body>
+<header class="top pad"><div class="wrap">
+<nav aria-label="Main"><a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#14171c" stroke-width="3"><path d="M12 14H4M12 21H4M12 28H4M28 14h8M28 21h8M28 28h8"/></g><rect x="11" y="7" width="18" height="28" rx="8" fill="#d1251c"/><path d="M12 14a8 8 0 0 1 16 0z" fill="#14171c"/><path d="M20 14v20" stroke="#14171c" stroke-width="2"/></svg>Purja Bug Lab</a><a href="#colleges">For colleges</a><a href="#help">Learn with us</a><a href="#jobs">Chip work</a><a href="#contact">Contact</a></nav>
+<h1>This chip has bugs in it. Can your test find them?</h1>
+<p>Write a SystemVerilog test bench and run it here. It’s free and there is nothing to install.</p>
+</div></header>
+
+<main>
+<section class="pad"><div class="wrap">
+<div class="pick" role="group" aria-label="Choose a chip" id="pick"></div>
+<div class="tray">
+<div class="trayhead"><h2 id="score" aria-live="polite">Loading the simulator</h2><p id="lead"></p></div>
+<ul class="slots" id="slots"></ul>
+<div class="about" id="about"></div>
+</div>
+<div class="work">
+<div class="spec" id="spec"></div>
+<div>
+<div class="tools"><h2>Your test bench</h2><button class="main" id="run" disabled>Run my test</button><button id="save">Download .sv</button><button id="reset">Start again</button></div>
+<div class="ed"><div class="no" id="no" aria-hidden="true"></div><div class="in"><pre id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Test bench code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>
+<pre class="msg" id="msg" aria-live="polite"></pre>
+</div>
+</div>
+<div id="wave" hidden></div>
+</div></section>
+
+<section class="band pad"><div class="wrap">
+<div class="offer" id="colleges"><div><h2>For colleges: a verification lab that marks itself</h2><p class="price"><b>₹4,999 a class</b>for one semester, up to 70 students. This is for the first 3 colleges. Later it is ₹12,000.</p></div>
+<div><ul><li>Students write real SystemVerilog in the browser, so the lab needs no licence and no installation.</li><li>The teacher drops in the whole class at once. The page runs every file again and makes the mark list, so nobody can edit a score.</li><li>It shows files that look copied, even when the names inside were changed.</li><li>Student files stay on the teacher’s computer. Nothing is uploaded.</li><li>The class gets 6 chips with 38 planted bugs, and the teacher gets a full solution for each.</li></ul><a class="btn" href="teacher/">Try the marking page</a></div></div>
+
+<div class="offer" id="help"><div><h2>Learn with us</h2><p>One to one, on a video call. Sessions start in January.</p></div>
+<div><ul><li><b>Test bench review, 30 minutes, ₹299.</b> Send your code first. We go through what it missed and why.</li><li><b>Practice DV interview, 45 minutes, ₹399.</b> Questions, live coding and written feedback.</li><li><b>Final-year project help, 4 sessions, ₹1,999 a team.</b> You build it. We explain, review your code and test it with you. We don’t write your project or report.</li><li><b>One-day workshop at your college, ₹7,500 and travel.</b> Up to 60 students write a test bench that catches real bugs.</li></ul></div></div>
+
+<div class="offer" id="jobs"><div><h2>Chip work for start-ups and labs</h2></div>
+<div><p>We write small RTL blocks from ₹4,000 and test your block from ₹6,000. You get random tests, checks, coverage and a bug report. See a sample and all prices on the main site.</p><a class="btn" href="../purja/#prices">See all prices</a></div></div>
+</div></section>
+</main>
+
+<footer class="band pad" id="contact"><div class="wrap"><div><h2>Want this for your class?</h2><p>Write to us with the subject you teach and the number of students.</p></div><div><p>Email <a href="mailto:joshisourabh1000@gmail.com?subject=Purja%20Bug%20Lab">joshisourabh1000@gmail.com</a></p><p class="fine">Made by Sourabh Joshi, M.Tech student at NITK Surathkal. This is his own work, not an institute site.</p><p class="fine">Runs <a href="https://github.com/steveicarus/iverilog">Icarus Verilog 12</a>, built for the browser. <a href="sim/SOURCE.txt">Licence and source</a></p></div></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+:root{color-scheme:light dark;--yellow:#ffc400;--ink:#14171c;--blue:#1a4fc4;--red:#d1251c;--board:#0d5e42;--pad:#e6c67c;--bg:light-dark(#fff,#17191d);--text:light-dark(#14171c,#f2f3f5);--soft:light-dark(#50565f,#b3b8c0);--line:light-dark(#d6d9de,#3a3e45);--link:light-dark(#1a4fc4,#8fb0ff);--price:light-dark(#d1251c,#ff8a80);--code:light-dark(#f4f6f9,#101216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:25px}p{margin:0;max-width:64ch}a{color:var(--link)}
+.wrap{max-width:1280px;margin:auto}.pad{padding-inline:max(3.4vw,16px)}.band{padding-block:clamp(38px,5.5vw,72px)}
+button,.btn{font:600 16px/1.15 Barlow,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:disabled{opacity:.55;cursor:default}.main{background:var(--blue);border-color:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header.top{background:var(--yellow);color:var(--ink)}header.top a{color:inherit}
+nav{display:flex;align-items:center;gap:6px 22px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px/1 "Saira Condensed","Arial Narrow",sans-serif;margin-right:auto;text-decoration:none}
+nav a:not(.logo){font-weight:600;text-decoration:none;padding:9px 0}nav a:not(.logo):hover{text-decoration:underline}
+footer{background:var(--yellow);color:var(--ink)}footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
+footer .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 40px;align-items:end}footer p{font-size:18px;margin-top:10px}footer .fine{font-size:15px}
+code,pre,textarea,.mono{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;font-variant-ligatures:none}
+@media(max-width:760px){.logo{flex:0 0 100%}nav a:not(.logo){font-size:16px;padding:3px 0 7px}nav{gap:2px 18px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

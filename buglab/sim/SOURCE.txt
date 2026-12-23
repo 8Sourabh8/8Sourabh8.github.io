@@ -1,0 +1,11 @@
+Icarus Verilog 12.0 for the browser
+===================================
+Icarus Verilog is (c) Stephen Williams and contributors, licensed under the GNU GPL, version 2 or later. The licence is in COPYING, next to this file.
+
+ivlpp, ivl and vvp in this folder were compiled with Emscripten 3.1.6 from the official release, tag v12_0:
+  https://github.com/steveicarus/iverilog/archive/refs/tags/v12_0.tar.gz
+
+The files that we added and the build steps are in the folder "build": the compile script (mk.sh), the link script (link.sh) and four small shim files. They are under the same licence.
+Changes to the settings: 32-bit "long" and pointers; zlib, bzip2, readline and pthread off (so $dumpfile writes VCD only); the VPI modules and the vvp code generator are linked in instead of being loaded as shared libraries.
+
+worker.js runs the three programs one after another in a web worker. Nothing is sent to a server.

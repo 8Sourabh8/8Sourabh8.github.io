@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Purja Bug Lab: marking page for teachers</title>
+<meta name="description" content="Drop in the test benches of a whole class. The page runs each one against the planted bugs and makes the mark list. Nothing is uploaded.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230d5e42'/%3E%3Crect x='11' y='9' width='18' height='25' rx='7' fill='%23d1251c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+header.top h1{font-size:clamp(32px,4.4vw,52px);padding-top:10px}header.top p{font-size:19px;max-width:70ch;padding:8px 0 22px}
+.set{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:end;padding-top:28px}.set label{display:grid;gap:5px;font-weight:600}
+select,.set input{font:500 17px Barlow,system-ui,sans-serif;min-height:44px;padding:6px 12px;border:2px solid var(--text);border-radius:6px;background:var(--bg);color:var(--text)}.set input{width:110px}
+.drop{margin-top:20px;border:2px dashed var(--soft);border-radius:8px;padding:26px 20px;display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center}.drop.over{background:#ffc40033;border-color:var(--text)}.drop p{flex:1 1 300px}
+.out{margin-top:30px}.bar{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar h2{font-size:32px;margin-right:auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}th{text-align:left;font-weight:600;border-bottom:3px solid var(--text);padding:8px 14px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:10px 14px 10px 0;vertical-align:top}
+td.m,th.m{text-align:right;padding-right:34px;font-variant-numeric:tabular-nums}td.m{padding-right:34px;font:700 24px/1.1 "Saira Condensed","Arial Narrow",sans-serif}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{font:600 13px/22px Barlow,sans-serif;width:24px;text-align:center;border-radius:4px;border:1.500px solid var(--soft);color:var(--soft)}.dots i.c{background:var(--board);border-color:var(--board);color:#fff}
+.bad{color:var(--price);font-weight:600}.how{margin-top:52px;border-top:3px solid var(--text);padding-top:20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 48px}.how ul{margin:0;padding-left:20px}.how li{margin-bottom:8px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top pad"><div class="wrap">
+<nav aria-label="Main"><a class="logo" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#14171c" stroke-width="3"><path d="M12 14H4M12 21H4M12 28H4M28 14h8M28 21h8M28 28h8"/></g><rect x="11" y="7" width="18" height="28" rx="8" fill="#d1251c"/><path d="M12 14a8 8 0 0 1 16 0z" fill="#14171c"/><path d="M20 14v20" stroke="#14171c" stroke-width="2"/></svg>Purja Bug Lab</a><a href="../">Student page</a><a href="#how">How marks work</a><a href="../#contact">Contact</a></nav>
+<h1>Mark the whole class in a few minutes</h1>
+<p>Add every student’s .sv file. This page runs each one against the planted bugs and makes the mark list. The files stay on this computer.</p>
+</div></header>
+<main class="pad"><div class="wrap">
+<div class="set"><label for="lab">Chip<select id="lab"></select></label><label for="max">Marks out of<input id="max" type="number" min="1" max="100" value="10"></label></div>
+<div class="drop" id="drop"><p id="note">Name each file with the roll number, for example 21EC045.sv. Drop them here or choose them.</p><button class="main" id="choose">Choose files</button><button id="demo">Try with 6 sample files</button><input id="files" type="file" multiple accept=".sv,.v,.txt" hidden></div>
+<div class="out" id="out" hidden><div class="bar"><h2 id="state" aria-live="polite"></h2><button id="csv">Download mark list</button></div><div class="scroll"><table><thead><tr><th>File</th><th>Bugs caught</th><th class="m">Marks</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<section class="how" id="how" style="margin-bottom:60px"><h2>How marks work</h2><ul><li>A test must first pass on the good chip. If it reports a fault there, or never ends, it gets 0.</li><li>Then it runs on every copy with a planted bug. Marks are the share of bugs caught.</li><li>Files with the same structure are named in the note, even if spaces, comments or names were changed. Look at both before you decide.</li><li>The free page has three chips. The college set has six, with a full solution for each.</li></ul></section>
+</div></main>
+<footer class="band pad" id="contact"><div class="wrap"><div><h2>Want all six chips for your lab?</h2><p>₹4,999 a class for one semester, for the first 3 colleges.</p></div><div><p>Email <a href="mailto:joshisourabh1000@gmail.com?subject=Bug%20Lab%20for%20our%20college">joshisourabh1000@gmail.com</a></p></div></div></footer>
+<script type="module" src="mark.js"></script>
+</body></html>

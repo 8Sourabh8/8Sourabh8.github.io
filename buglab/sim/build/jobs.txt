@@ -1,0 +1,225 @@
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./main.cc -o b/ivl/main.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./async.cc -o b/ivl/async.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./design_dump.cc -o b/ivl/design_dump.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./discipline.cc -o b/ivl/discipline.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./dup_expr.cc -o b/ivl/dup_expr.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elaborate.cc -o b/ivl/elaborate.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elab_expr.cc -o b/ivl/elab_expr.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elaborate_analog.cc -o b/ivl/elaborate_analog.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elab_lval.cc -o b/ivl/elab_lval.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elab_net.cc -o b/ivl/elab_net.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elab_scope.cc -o b/ivl/elab_scope.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elab_sig.cc -o b/ivl/elab_sig.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elab_sig_analog.cc -o b/ivl/elab_sig_analog.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./elab_type.cc -o b/ivl/elab_type.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./emit.cc -o b/ivl/emit.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./eval_attrib.cc -o b/ivl/eval_attrib.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./eval_tree.cc -o b/ivl/eval_tree.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./expr_synth.cc -o b/ivl/expr_synth.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./functor.cc -o b/ivl/functor.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./lexor.cc -o b/ivl/lexor.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./lexor_keyword.cc -o b/ivl/lexor_keyword.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./link_const.cc -o b/ivl/link_const.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./load_module.cc -o b/ivl/load_module.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netlist.cc -o b/ivl/netlist.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netmisc.cc -o b/ivl/netmisc.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./nettypes.cc -o b/ivl/nettypes.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_analog.cc -o b/ivl/net_analog.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_assign.cc -o b/ivl/net_assign.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_design.cc -o b/ivl/net_design.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netclass.cc -o b/ivl/netclass.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netdarray.cc -o b/ivl/netdarray.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netenum.cc -o b/ivl/netenum.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netparray.cc -o b/ivl/netparray.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netqueue.cc -o b/ivl/netqueue.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netscalar.cc -o b/ivl/netscalar.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netstruct.cc -o b/ivl/netstruct.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./netvector.cc -o b/ivl/netvector.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_event.cc -o b/ivl/net_event.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_expr.cc -o b/ivl/net_expr.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_func.cc -o b/ivl/net_func.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_func_eval.cc -o b/ivl/net_func_eval.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_link.cc -o b/ivl/net_link.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_modulo.cc -o b/ivl/net_modulo.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_nex_input.cc -o b/ivl/net_nex_input.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_nex_output.cc -o b/ivl/net_nex_output.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_proc.cc -o b/ivl/net_proc.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_scope.cc -o b/ivl/net_scope.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_tran.cc -o b/ivl/net_tran.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./net_udp.cc -o b/ivl/net_udp.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pad_to_width.cc -o b/ivl/pad_to_width.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./parse.cc -o b/ivl/parse.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./parse_misc.cc -o b/ivl/parse_misc.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pform.cc -o b/ivl/pform.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pform_analog.cc -o b/ivl/pform_analog.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pform_disciplines.cc -o b/ivl/pform_disciplines.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pform_dump.cc -o b/ivl/pform_dump.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pform_package.cc -o b/ivl/pform_package.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pform_pclass.cc -o b/ivl/pform_pclass.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./pform_types.cc -o b/ivl/pform_types.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./symbol_search.cc -o b/ivl/symbol_search.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./sync.cc -o b/ivl/sync.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./sys_funcs.cc -o b/ivl/sys_funcs.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./verinum.cc -o b/ivl/verinum.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./verireal.cc -o b/ivl/verireal.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./vpi_modules.cc -o b/ivl/vpi_modules.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./target.cc -o b/ivl/target.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./Attrib.cc -o b/ivl/Attrib.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./HName.cc -o b/ivl/HName.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./Module.cc -o b/ivl/Module.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PClass.cc -o b/ivl/PClass.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PDelays.cc -o b/ivl/PDelays.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PEvent.cc -o b/ivl/PEvent.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PExpr.cc -o b/ivl/PExpr.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PFunction.cc -o b/ivl/PFunction.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PGate.cc -o b/ivl/PGate.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PGenerate.cc -o b/ivl/PGenerate.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PModport.cc -o b/ivl/PModport.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PNamedItem.cc -o b/ivl/PNamedItem.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PPackage.cc -o b/ivl/PPackage.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PScope.cc -o b/ivl/PScope.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PSpec.cc -o b/ivl/PSpec.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PTask.cc -o b/ivl/PTask.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PUdp.cc -o b/ivl/PUdp.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./PWire.cc -o b/ivl/PWire.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./Statement.cc -o b/ivl/Statement.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./AStatement.cc -o b/ivl/AStatement.o
+echo MISSING LineInfo.o
+echo MISSING StringHeap.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./cprop.cc -o b/ivl/cprop.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./exposenodes.cc -o b/ivl/exposenodes.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./nodangle.cc -o b/ivl/nodangle.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./synth.cc -o b/ivl/synth.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./synth2.cc -o b/ivl/synth2.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./syn-rules.cc -o b/ivl/syn-rules.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./t-dll.cc -o b/ivl/t-dll.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./t-dll-api.cc -o b/ivl/t-dll-api.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./t-dll-expr.cc -o b/ivl/t-dll-expr.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./t-dll-proc.cc -o b/ivl/t-dll-proc.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -I. -I. -c ./t-dll-analog.cc -o b/ivl/t-dll-analog.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/main.cc -o b/vvp/main.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/parse.cc -o b/vvp/parse.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/parse_misc.cc -o b/vvp/parse_misc.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/lexor.cc -o b/vvp/lexor.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/arith.cc -o b/vvp/arith.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/array_common.cc -o b/vvp/array_common.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/array.cc -o b/vvp/array.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/bufif.cc -o b/vvp/bufif.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/compile.cc -o b/vvp/compile.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/concat.cc -o b/vvp/concat.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/dff.cc -o b/vvp/dff.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/class_type.cc -o b/vvp/class_type.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/enum_type.cc -o b/vvp/enum_type.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/extend.cc -o b/vvp/extend.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/file_line.cc -o b/vvp/file_line.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/latch.cc -o b/vvp/latch.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/npmos.cc -o b/vvp/npmos.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/part.cc -o b/vvp/part.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/permaheap.cc -o b/vvp/permaheap.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/reduce.cc -o b/vvp/reduce.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/resolv.cc -o b/vvp/resolv.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/sfunc.cc -o b/vvp/sfunc.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/stop.cc -o b/vvp/stop.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/substitute.cc -o b/vvp/substitute.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/symbols.cc -o b/vvp/symbols.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/ufunc.cc -o b/vvp/ufunc.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/codes.cc -o b/vvp/codes.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vthread.cc -o b/vvp/vthread.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/schedule.cc -o b/vvp/schedule.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/statistics.cc -o b/vvp/statistics.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/tables.cc -o b/vvp/tables.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/udp.cc -o b/vvp/udp.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vvp_island.cc -o b/vvp/vvp_island.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vvp_net.cc -o b/vvp/vvp_net.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vvp_net_sig.cc -o b/vvp/vvp_net_sig.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vvp_object.cc -o b/vvp/vvp_object.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vvp_cobject.cc -o b/vvp/vvp_cobject.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vvp_darray.cc -o b/vvp/vvp_darray.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/event.cc -o b/vvp/event.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/logic.cc -o b/vvp/logic.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/delay.cc -o b/vvp/delay.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/words.cc -o b/vvp/words.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/island_tran.cc -o b/vvp/island_tran.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_modules.cc -o b/vvp/vpi_modules.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_bit.cc -o b/vvp/vpi_bit.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_callback.cc -o b/vvp/vpi_callback.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_cobject.cc -o b/vvp/vpi_cobject.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_const.cc -o b/vvp/vpi_const.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_darray.cc -o b/vvp/vpi_darray.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_event.cc -o b/vvp/vpi_event.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_iter.cc -o b/vvp/vpi_iter.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_mcd.cc -o b/vvp/vpi_mcd.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_priv.cc -o b/vvp/vpi_priv.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_scope.cc -o b/vvp/vpi_scope.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_real.cc -o b/vvp/vpi_real.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_signal.cc -o b/vvp/vpi_signal.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_string.cc -o b/vvp/vpi_string.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_tasks.cc -o b/vvp/vpi_tasks.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_time.cc -o b/vvp/vpi_time.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpi_vthr_vector.cc -o b/vvp/vpi_vthr_vector.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpip_bin.cc -o b/vvp/vpip_bin.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpip_hex.cc -o b/vvp/vpip_hex.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpip_oct.cc -o b/vvp/vpip_oct.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpip_to_dec.cc -o b/vvp/vpip_to_dec.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vpip_format.cc -o b/vvp/vpip_format.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivvp -I. -c vvp/vvp_vpi.cc -o b/vvp/vvp_vpi.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/vvp.c -o b/tgt/vvp.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_class.c -o b/tgt/draw_class.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_delay.c -o b/tgt/draw_delay.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_enum.c -o b/tgt/draw_enum.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_mux.c -o b/tgt/draw_mux.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_net_input.c -o b/tgt/draw_net_input.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_substitute.c -o b/tgt/draw_substitute.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_switch.c -o b/tgt/draw_switch.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_ufunc.c -o b/tgt/draw_ufunc.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/draw_vpi.c -o b/tgt/draw_vpi.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/eval_condit.c -o b/tgt/eval_condit.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/eval_expr.c -o b/tgt/eval_expr.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/eval_object.c -o b/tgt/eval_object.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/eval_real.c -o b/tgt/eval_real.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/eval_string.c -o b/tgt/eval_string.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/eval_vec4.c -o b/tgt/eval_vec4.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/modpath.c -o b/tgt/modpath.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/stmt_assign.c -o b/tgt/stmt_assign.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/vvp_process.c -o b/tgt/vvp_process.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Itgt-vvp -I. -c tgt-vvp/vvp_scope.c -o b/tgt/vvp_scope.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_table.c -o b/sys/sys_table.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_convert.c -o b/sys/sys_convert.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_countdrivers.c -o b/sys/sys_countdrivers.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_darray.c -o b/sys/sys_darray.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_deposit.c -o b/sys/sys_deposit.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_display.c -o b/sys/sys_display.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_fileio.c -o b/sys/sys_fileio.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_finish.c -o b/sys/sys_finish.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_icarus.c -o b/sys/sys_icarus.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_plusargs.c -o b/sys/sys_plusargs.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_queue.c -o b/sys/sys_queue.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_random.c -o b/sys/sys_random.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_random_mti.c -o b/sys/sys_random_mti.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_readmem.c -o b/sys/sys_readmem.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_readmem_lex.c -o b/sys/sys_readmem_lex.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_scanf.c -o b/sys/sys_scanf.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_sdf.c -o b/sys/sys_sdf.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_time.c -o b/sys/sys_time.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_vcd.c -o b/sys/sys_vcd.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_vcdoff.c -o b/sys/sys_vcdoff.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/vcd_priv.c -o b/sys/vcd_priv.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/mt19937int.c -o b/sys/mt19937int.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sys_priv.c -o b/sys/sys_priv.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sdf_parse.c -o b/sys/sdf_parse.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/sdf_lexor.c -o b/sys/sdf_lexor.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/stringheap.c -o b/sys/stringheap.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/vams_simparam.c -o b/sys/vams_simparam.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/table_mod.c -o b/sys/table_mod.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/table_mod_parse.c -o b/sys/table_mod_parse.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/table_mod_lexor.c -o b/sys/table_mod_lexor.o
+em++ -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_system -Ivpi -I. -c vpi/vcd_priv2.cc -o b/sys/vcd_priv2.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_v2009 -Ivpi -I. -c vpi/v2009_table.c -o b/v09/v2009_table.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_v2009 -Ivpi -I. -c vpi/v2009_array.c -o b/v09/v2009_array.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_v2009 -Ivpi -I. -c vpi/v2009_bitvec.c -o b/v09/v2009_bitvec.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_v2009 -Ivpi -I. -c vpi/v2009_enum.c -o b/v09/v2009_enum.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_v2009 -Ivpi -I. -c vpi/v2009_string.c -o b/v09/v2009_string.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_v2005 -Ivpi -I. -c vpi/sys_clog2.c -o b/v05/sys_clog2.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_v2005 -Ivpi -I. -c vpi/v2005_math.c -o b/v05/v2005_math.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc -Dvlog_startup_routines=st_va -Ivpi -I. -c vpi/va_math.c -o b/va/va_math.o
+emcc -O2 -w -DHAVE_CONFIG_H -Ilibmisc  -Ivpi -I. -c vpi/libvpi.c -o b/lib/libvpi.o
